@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedAmon: the AI pentest platform that treats your chatbots as attack surface</title>
+<meta name="description" content="What RedAmon is, how its AI agent maps and exploits a target, why it probes AI services, and what professionals, students and organisations can do about it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="RedAmon: an open-source platform where an AI agent maps, then exploits, a target">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>RedAmon: the AI pentest platform that treats your chatbots as attack surface</h1>
+  <p class="standfirst">One word: "ping". By default, before its AI agent tries a single exploit, RedAmon sends that word to the model APIs and AI tool servers it finds on a target, to see which ones answer without a password. It has no reported victims, but it shows where automated attacks are heading: AI systems are now on the map.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>7 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>A tester's toolkit, fully automated</h2>
+<p>Penetration testing has always followed the same rhythm. You map the target, look for weaknesses, test the promising ones and write a report. Each step used to need a skilled person. A growing group of open-source projects now hands that rhythm to software, with an AI model deciding what to do next.</p>
+<p>RedAmon is one of them. It is free, self-hosted and widely followed, and its design says a lot about where these tools are going. Alongside websites and servers, it also looks for <strong>chatbots, model APIs and AI tool servers</strong> on the target.</p>
+<p>One point needs to be clear from the start. <strong>As of late November 2026, no security firm or national CERT had published a report of RedAmon being used in a real intrusion.</strong> It is built and promoted as a penetration testing platform, and testers, students and researchers use it. This article explains what it does and how defenders can tell when it is pointed at them, whoever is running it.</p>
+
+<h2>What RedAmon is</h2>
+<p>RedAmon is an open-source platform, released under the MIT licence, that runs on the operator's own machine as a set of containers. Its main parts are:</p>
+<ul>
+<li>A <strong>web console</strong>, where the operator creates a project and names a target.</li>
+<li>A <strong>reconnaissance pipeline</strong> that discovers subdomains, scans ports, fetches and crawls web pages and runs vulnerability scanners. The results are stored as a graph of the target's attack surface.</li>
+<li>An <strong>AI agent</strong> that reads that graph and works from a Kali Linux container, the standard toolbox for security testing, using the Metasploit framework to exploit flaws and open remote shells.</li>
+<li>Support for <strong>many AI model providers</strong>, both commercial and self-hosted.</li>
+</ul>
+<p>Two design choices stand out. The first is that <strong>it asks before it strikes, by default</strong>. Out of the box, the agent requests the operator's approval before moving into exploitation, and before each tool it runs against the target. The code also refuses government, military, education and intergovernmental domains, and a model-based check refuses well-known companies. These are real safeguards, but apart from the fixed domain block they are settings an operator can switch off. The reconnaissance pipeline runs unattended once started, and scans can be scheduled.</p>
+<p>The second is that <strong>it treats AI systems as part of the attack surface</strong>. A module that is on by default sends a minimal one-word chat request to common model API paths, and a protocol handshake to common Model Context Protocol (MCP) paths, to see what answers. An AI endpoint that responds without credentials is, in practice, a free and possibly privileged service for whoever finds it.</p>
+
+<h2>What is known</h2>
+<p>RedAmon has been publicly visible throughout 2026. So far, the public record covers exposure and the tool's own flaws. It contains no attacks:</p>
+<ul class="facts-list">
+<li><strong>No public report of malicious use</strong> had been found as of 23 November 2026. A June 2026 news article described the tool and its approval steps and reported no attacker use.</li>
+<li><strong>It is visible online.</strong> An internet-scanning snapshot in late November 2026 found 38 RedAmon consoles reachable from the public internet over 30 days, 22 of them active in the final week. An exposed console is not evidence of wrongdoing, but each one is a powerful tool left on the open internet.</li>
+<li><strong>It has had serious flaws of its own.</strong> In November 2026 a vulnerability-intelligence firm published an advisory that versions before 7.8.0 exposed an unauthenticated root shell through the sandbox terminal service, along with a second issue covering missing authorisation on agent session routes. Anyone running an older copy should update.</li>
+<li><strong>No public detection rules</strong> for RedAmon had been published at the time of review.</li>
+</ul>
+
+<h2>How an attack would unfold</h2>
+<p>There is no reported attack, so the sequence below describes how the tool is designed to work. It is not drawn from a real incident:</p>
+<ol class="flow">
+<li><b>Map</b>Discover subdomains, open ports, web pages and technologies, and build a graph of the target's attack surface.</li>
+<li><b>Probe the AI</b>Send small test requests to model APIs and AI tool servers to find services that answer without credentials.</li>
+<li><b>Exploit</b>Scan for known vulnerabilities and injection flaws, then, once approved, use Metasploit from the Kali container.</li>
+<li><b>Take a shell</b>Receive a remote shell from the compromised server, directly or through a tunnel.</li>
+</ol>
+<blockquote>An AI endpoint left open without a password is no longer a curiosity. Automated tools now check for it as routinely as they check for an admin login page.</blockquote>
+
+<div class="callout">
+<p><strong>One detail worth knowing:</strong> RedAmon ships no implant or persistence mechanism of its own. After a successful exploit it relies on standard Metasploit payloads, so on a compromised server the evidence would look like Metasploit rather than RedAmon. Its clearest traces are in the target's web logs, before any break-in happens.</p>
+</div>
+
+<h2>Why this matters to everyone</h2>
+<p>Many organisations are adding chatbots, AI assistants and AI tool servers to their products and internal systems, often quickly. Tools like RedAmon show that testers and attackers alike now look for those systems by default. An AI endpoint left open can expose data, run up costs or give an outsider a way to act inside your systems.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Never expose a model server or AI tool server to the internet without authentication</strong>, even for a quick demo. Bind it to localhost, or put it behind a login.</li>
+<li><strong>If you run security tools for learning, isolate them.</strong> Keep consoles off the public internet, use strong passwords and update often. These tools are powerful, and they have bugs too.</li>
+<li><strong>Only test what you are authorised to test.</strong> Get written permission, even from a friend or employer.</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Inventory your AI endpoints.</strong> Know every chatbot, model gateway and MCP server you run, and require authentication on all of them.</li>
+<li><strong>Patch what scanners find.</strong> Automated tools find known vulnerabilities first, so keeping internet-facing systems patched takes away their easiest wins.</li>
+<li><strong>Control security tooling on company devices.</strong> An unapproved offensive platform on a laptop or cloud server opens services and listening ports you did not plan for.</li>
+<li><strong>Keep a list of approved testers</strong> and their source addresses, so real alerts stand out from authorised work.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>The signs below come from RedAmon's public code at version 7.9.0. They are defaults. An operator who edits the code or settings can remove them, and authorised testers produce the same traces, so treat each one as a lead.</p>
+<ul>
+<li><strong>A user agent that names the tool.</strong> The AI-endpoint module, on by default, sends <code>RedAmon-AISurfaceRecon/1.0</code>. Optional modules send strings such as <code>Mozilla/5.0 (compatible; RedAmon/4.7)</code>. The AI module's user agent is a setting, so it can be changed.</li>
+<li><strong>A one-word chat request.</strong> A POST to paths such as <code>/v1/chat/completions</code> with the body <code>{"model": "probe", "messages": [{"role": "user", "content": "ping"}], "max_tokens": 1}</code>, and an MCP handshake whose client name is <code>RedAmon-AISurfaceRecon</code>. The body is fixed in code, so it survives a changed user agent, though similar probes come from other scanners too.</li>
+<li><strong>Canary strings.</strong> The test value <code>rEdAm0n1337XsS</code> in parameters and in the <code>User-Agent</code> and <code>Referer</code> headers. It comes from the AI model's instructions, so the model may vary it. An optional cache-testing module sends headers such as <code>X-Forwarded-Host</code> with values ending <code>.redamon-poc.invalid</code> and a <code>rdmncb=</code> query parameter.</li>
+<li><strong>The platform on your own network.</strong> Containers named <code>redamon-agent</code>, <code>redamon-kali</code> and <code>redamon-webapp</code>, a console on port 3000, an agent API on port 8090, and tunnels such as <code>chisel client &lt;url&gt; R:4444:localhost:4444</code> to a reverse-shell listener. The port numbers are common and mean little without the other signs.</li>
+</ul>
+<p>Behaviour matters as much as names. A burst of port scanning, crawling and vulnerability checks from one address, followed by probes of AI paths, is worth investigating whatever the user agent says.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> RedAmon has no reported victims, and its default approval steps are a responsible design choice. What it does show is the direction of travel. Automated tools now map AI systems alongside websites and servers, and they move from map to exploit quickly. Secure your AI endpoints, patch what scanners find, and know who is allowed to test you.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>VulnCheck, Dilanka Kaushal Hewage (credit), 16 November 2026: <a href="https://www.vulncheck.com/advisories/redamon-before-7.8.0-unauthenticated-root-shell-via-terminal-pty-websocket" target="_blank" rel="noopener">RedAmon before 7.8.0 Unauthenticated Root Shell via Terminal PTY WebSocket</a></li>
+<li>VulnCheck, Dilanka Kaushal Hewage (credit), 16 November 2026: <a href="https://www.vulncheck.com/advisories/redamon-4.0.0-before-7.8.0-missing-authorization-via-agent-session-routes" target="_blank" rel="noopener">RedAmon 4.0.0 before 7.8.0 Missing Authorization via Agent Session Routes</a></li>
+<li>Cyber Security News, Guru Baran, 29 June 2026: <a href="https://cybersecuritynews.com/redamon-ai-tool/" target="_blank" rel="noopener">RedAmon AI Tool that Chains Reconnaissance, Exploitation, and Post-exploitation</a></li>
+<li>RedAmon project (GitHub), Samuele Giampieri, Accessed 26 December 2026: <a href="https://github.com/samugit83/redamon" target="_blank" rel="noopener">samugit83/redamon: Open-source, self-hosted AI penetration testing framework</a></li>
+<li>RedAmon project, Accessed 26 December 2026: <a href="https://www.redamon.org" target="_blank" rel="noopener">RedAmon: Open-Source AI Penetration Testing Framework</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

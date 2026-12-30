@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PentAGI: the AI attack team that is told never to stop and ask</title>
+<meta name="description" content="What PentAGI is, how its team of AI agents carries out attacks, what has been seen in real intrusions, and what professionals, students and organisations can do about it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="PentAGI: an open-source platform where a team of AI agents runs standard attack tools on its own">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>PentAGI: the AI attack team that is told never to stop and ask</h1>
+  <p class="standfirst">More than 700. That is how many PentAGI consoles one research team found reachable on the open internet. Built for penetration testers, this open-source platform gives a team of AI agents a complete attack toolkit. By default, it does not pause to ask a human before acting. Security researchers have seen it in real intrusions since late August 2026.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>7 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>A testing tool in the wrong hands</h2>
+<p>Penetration testing is a legitimate profession: organisations hire testers to attack their own systems so that weaknesses are found and fixed before a criminal finds them. Many of the new <strong>agentic offensive frameworks</strong>, tools in which AI agents plan and carry out attacks, were built for that job. The trouble is that a tool that can test a network can just as easily break into one.</p>
+<p>On 30 November 2026, the US Cybersecurity and Infrastructure Security Agency (CISA) published an alert on defending against the malicious use of these frameworks and named five of them. PentAGI was one.</p>
+
+<h2>What PentAGI is</h2>
+<p>PentAGI is an open-source platform written in the Go programming language and driven from a web console. A commercial edition is also offered. An operator describes a goal, and a team of AI agents works towards it:</p>
+<ul>
+<li>A <strong>primary agent</strong> splits the goal into smaller subtasks.</li>
+<li><strong>Specialist agents</strong> pick them up. Their roles are named in the code: pentester, coder, searcher, installer, memorist and adviser.</li>
+<li>For every engagement, the platform starts a <strong>fresh Kali Linux container</strong>, a ready-made environment of standard security tools such as network scanners, Metasploit and SQL injection tools. The agents run their commands inside it.</li>
+<li>A separate <strong>headless web browser</strong> reads web pages for the agents, and a web search engine is switched on by default.</li>
+</ul>
+<p>Three design choices matter to defenders. The first is that <strong>it does not stop to ask</strong>. The setting that lets agents request input from the user is off by default, and their instructions tell them they are working within a fully authorised test. When an agent replies in plain text instead of acting, another agent, the "reflector", answers in the user's voice and pushes it to carry on. The second is that <strong>it leaves a door open for callbacks</strong>. Each engagement opens two network ports, starting from 28000, on every network interface of the machine, so that a compromised server can connect back and hand the agents a remote command line. The third is that <strong>it remembers</strong>. Code its agents write is kept in a store shared across engagements, so a tool written for one target can reappear against the next.</p>
+
+<h2>What has been seen in real attacks</h2>
+<p>Since late August 2026, security researchers have documented PentAGI in real intrusions:</p>
+<ul class="facts-list">
+<li><strong>Incident responders</strong> at a major threat-intelligence team found PentAGI in their engagements from late August 2026. Most activity stayed at the early stages, mapping which internet assets an organisation owns and scanning them for vulnerabilities, but some operations reached <strong>intrusion and persistence across several organisations</strong>.</li>
+<li><strong>One actor built its own orchestration platform</strong> on top of the open-source version and used it to scan system integrators and telecommunications companies in Asia from late August to early October 2026.</li>
+<li><strong>Another actor</strong> chained PentAGI with proxy services in operations against the aerospace sector.</li>
+<li><strong>A server used to exploit two flaws</strong> in a widely used print-management product, CVE-2026-81578 and CVE-2026-82078, presented a PentAGI certificate from April to July 2026, according to researchers who studied the operator's infrastructure.</li>
+</ul>
+<p>The actors behind these operations have not been publicly named. Separately, one research team verified 459 PentAGI consoles on the internet on 2 November 2026, some renamed under other titles. An exposed console is not proof of an attack: researchers, students and security teams run PentAGI legitimately.</p>
+
+<h2>How an attack unfolds</h2>
+<p>Put the reported activity and the tool's design side by side, and a simple sequence appears:</p>
+<ol class="flow">
+<li><b>Map</b>Identify what the target owns on the internet: domains, addresses and public services.</li>
+<li><b>Scan</b>Run standard Kali tools against those services, looking for known vulnerabilities.</li>
+<li><b>Exploit</b>Use a flaw in a server or application to run the agents' own commands there.</li>
+<li><b>Call back</b>The compromised server connects back to the attacker's machine, giving the agents a foothold inside.</li>
+</ol>
+<blockquote>None of these steps is new. What is new is that a single operator can set them in motion and let a team of agents work through them without pausing.</blockquote>
+
+<div class="callout">
+<p><strong>One detail worth knowing:</strong> PentAGI contains no malware of its own: no implant, no beacon and no exploit code beyond what its agents write and what the standard Kali tools provide. Its power comes from placing ordinary attack tools under the control of agents that keep going on their own.</p>
+</div>
+
+<h2>Why this matters to everyone</h2>
+<p>Most of the reported activity is scanning for known weaknesses. So the attacks succeed against the same things they always have: unpatched internet-facing systems, servers that are free to connect out to the internet, and tools left exposed with default settings. The difference is how little effort it now takes. A team of agents does not tire, does not skip a step and, in PentAGI's case, is designed not to wait for permission.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Test only what you own or have written permission to test.</strong> "Just learning" is not permission, and the target cannot tell the difference.</li>
+<li><strong>Never expose a lab console to the internet.</strong> Hundreds of these consoles are publicly reachable. Keep lab tools on a private network and change every default password.</li>
+<li><strong>Remember what you are running.</strong> An AI agent with approvals switched off acts with your machine's access and your name attached to it.</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Patch internet-facing systems quickly</strong>, starting with edge devices and anything with a published exploit.</li>
+<li><strong>Restrict outbound traffic from servers.</strong> A callback only works if the compromised server is allowed to connect out.</li>
+<li><strong>Know who runs testing tools.</strong> Keep a register of approved tools, testers and testing windows, so that a real attack stands out from an authorised test.</li>
+<li><strong>Isolate agent platforms you run yourself.</strong> PentAGI's server runs with full control of the host's container engine. Treat any such host as highly privileged.</li>
+<li><strong>Watch behaviour, not only addresses.</strong> Few attacker addresses have been published, and they change.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>Researchers and the tool's public source code point to several signs of PentAGI. None of them is proof on its own, so treat each one as a lead.</p>
+<ul>
+<li><strong>Every page read twice at once.</strong> The browser requests each page twice in parallel: once for its content and once for a full-page screenshot. Web logs show the same URL requested twice within a second or two from one address, page after page. Uptime monitors and link-preview services can produce similar pairs.</li>
+<li><strong>A server calling back to whoever probed it.</strong> An outbound connection from one of your servers to TCP ports 28000 to 29999 on an address that was sending it requests shortly before. The port range alone is weak evidence: passive FTP, games and voice calls use it too.</li>
+<li><strong>The update check.</strong> By default, every installation contacts <code>update.pentagi.com</code> every three hours. This is a legitimate service: a hit means PentAGI is installed on that host, not that anyone was attacked. Find out whether it is approved.</li>
+<li><strong>A recognisable command wrapper.</strong> On a host running PentAGI, every agent command is wrapped in the same shell line containing <code>trap "" HUP</code>, <code>/proc/self/oom_score_adj</code> and <code>exec sh -c "$0"</code>. Authorised red teams using PentAGI will match too.</li>
+<li><strong>Named containers.</strong> Worker containers are called <code>pentagi-terminal-</code> followed by an engagement number. The container image is a setting and can change.</li>
+<li><strong>The console itself.</strong> A sign-in page titled <code>PentAGI</code>, by default on port 8443, with a self-generated certificate issued by <code>CN=PentAGI CA</code>. The certificate is visible only in TLS 1.2 handshakes, renamed builds exist, and an exposed console is not proof of malicious use.</li>
+<li><strong>Prompts in AI traffic.</strong> Where model requests are inspected, PentAGI's instructions contain the phrase <code>operating within a fully authorized penetration testing system</code>. Approved deployments will match as well.</li>
+</ul>
+<p>Keep a list of approved testing sources and hosts, and exclude them.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> PentAGI does not bring new exploits. What it does is give a team of tireless agents a complete attack toolkit and let them work without asking. The defences are familiar: patch what faces the internet, stop servers from calling out freely, and know exactly which testing tools run on your network.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>Cybersecurity and Infrastructure Security Agency (CISA), 30 November 2026: <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener">Defending Against Malicious Use of Agentic Offensive Frameworks</a></li>
+<li>Google Threat Intelligence Group and Mandiant, Aurora Blum, David Mainor, Rohit Nambiar, Omar ElAhdan, Matthew McWhirt, Will Silverstone, Bhavesh Dhake, Chris Busse, 31 October 2026: <a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks" target="_blank" rel="noopener">ARTEX and Friends: Enter Agentic Offensive Frameworks</a></li>
+<li>Cisco Talos, 13 November 2026: <a href="https://blog.talosintelligence.com/artex-and-beyond/" target="_blank" rel="noopener">ARTEX and beyond: AI-enabled penetration testing platforms</a></li>
+<li>Hunt.io, 15 October 2026: <a href="https://hunt.io/blog/papercut-attacker-ai-toolkit-exploit-code-second-rce" target="_blank" rel="noopener">Inside a PaperCut Attacker&#x27;s AI Toolkit: Agent Instructions, Exploit Code, a Second RCE, and Victims Across 45+ Countries</a></li>
+<li>RST Cloud (RST Labs), 2 November 2026: <a href="https://www.rstcloud.com/hunting-ai-harnesses-cairn-artex-pentagi/" target="_blank" rel="noopener">Tempo, not technique: hunting the AI harnesses behind today&#x27;s intrusions</a></li>
+<li>VXControl, GitHub, 26 March 2026: <a href="https://github.com/vxcontrol/pentagi" target="_blank" rel="noopener">vxcontrol/pentagi: Fully autonomous AI Agents system capable of performing complex penetration testing tasks</a></li>
+<li>VXControl: <a href="https://pentagi.com/" target="_blank" rel="noopener">PentAGI — Autonomous AI agents for penetration testing</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

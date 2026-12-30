@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoCVE: AI that finds vulnerabilities works for whoever reads the report first</title>
+<meta name="description" content="What AutoCVE is, why AI-driven vulnerability discovery cuts both ways, and what professionals, students and organisations can do about it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="AutoCVE: an open-source platform where AI agents audit source code for new flaws">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>AutoCVE: AI that finds vulnerabilities works for whoever reads the report first</h1>
+  <p class="standfirst">256 internet-facing consoles in 30 days. That is how many copies of AutoCVE, an open-source platform whose AI agents audit source code for new vulnerabilities, an internet-scanning snapshot found in November 2026. It has not been reported in any attack. What it does show is a problem every organisation now has to deal with: a tool that finds flaws serves defenders and attackers equally well.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>7 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>A tool that cuts both ways</h2>
+<p>Most of the AI attack frameworks people in security have talked about this year do something active. They scan websites, try passwords or break into cloud accounts. AutoCVE works differently. It never touches anyone's systems. It reads code.</p>
+<p>That makes it a good case to study, because it raises a question we will hear more and more. When software can find security flaws faster than people can, its value depends entirely on who is using it, and on whether what it finds stays private.</p>
+<p>So let me be clear from the start: <strong>as of 25 November 2026, no security firm or national CERT had published a report of AutoCVE being used in a real intrusion.</strong> Calling it an attack tool would be wrong. This article explains what it does, why it matters, and how you can find it on networks you manage.</p>
+
+<h2>What AutoCVE is</h2>
+<p>AutoCVE is an open-source platform, first published in June 2026 under the AGPL-3.0 licence, that describes itself as agent-driven CVE discovery. (A CVE is the public identifier given to a known security vulnerability.) Its AI agents audit a project's source code, check what they find and write a report.</p>
+<p>It runs as a small set of containers:</p>
+<ul>
+<li>A <strong>web console</strong>, by default on port 3000, where a user starts audits and reads the results.</li>
+<li>An <strong>API service</strong>, by default on port 8000, which the console talks to.</li>
+<li>A <strong>database and a cache</strong> sitting behind them.</li>
+</ul>
+<p>A user points the platform at a code base. The agents read through it looking for weaknesses, check whether each one is real, and write up the ones they confirm. What comes out is, in practice, a list of places where the software can be attacked.</p>
+<p>One design point matters a lot for defenders. The agents only read source code, so <strong>nothing is sent to the project being audited</strong>. If someone audits your code with a tool like this, your firewall, web logs and intrusion detection have nothing to see. All of the work happens on their machine.</p>
+
+<h2>What is known</h2>
+<p>What has been published about AutoCVE concerns exposure. There are no reports of attacks:</p>
+<ul class="facts-list">
+<li><strong>No public report of malicious use</strong> had been found as of 25 November 2026.</li>
+<li><strong>It is widely exposed.</strong> An internet-scanning snapshot on 25 November 2026 found AutoCVE consoles on 256 internet-facing hosts over 30 days, 147 of them active in the final week. Almost all of them served the console on port 3000.</li>
+<li><strong>Exposure does not mean attack.</strong> Researchers, students and security teams run tools like this for legitimate work. The numbers show that many people deploy them without limiting who can reach them.</li>
+<li><strong>Its front door is open by default.</strong> In the version published in September 2026, the API's front page answers without a login and includes the details of a built-in demonstration account.</li>
+</ul>
+
+<h2>How misuse could unfold</h2>
+<p>No such case has been reported. Still, the risk is easy to picture, and none of the steps needs anything unusual:</p>
+<ol class="flow">
+<li><b>Obtain code</b>Someone gets a copy of a code base: an open-source project, or private code leaked through a misconfigured repository or a lost laptop.</li>
+<li><b>Run an AI audit</b>They run an AI audit tool over it on a private machine. The code's owner sees nothing.</li>
+<li><b>Verify the flaws</b>The tool confirms which weaknesses are real, saving the hours a person would spend checking.</li>
+<li><b>Use the report</b>The result becomes a prioritised list of entry points against the live system.</li>
+</ol>
+<p>When the code's owner runs the same steps, the story ends with the flaws being fixed. That is the heart of it. The tool is neutral, and the outcome depends on who gets to the report first.</p>
+<blockquote>A console that has audited your code holds a map of your weaknesses. Leaving it open to the internet is closer to publishing your own penetration test report than to leaving a test server running.</blockquote>
+
+<div class="callout">
+<p><strong>One detail worth knowing:</strong> if the built-in demonstration account has not been removed, anyone who reaches an exposed console can sign in. A platform built to find vulnerabilities is, by its nature, a place where findings are kept.</p>
+</div>
+
+<h2>Why this matters to everyone</h2>
+<p>AI-assisted code review is becoming normal, and that is good news for security. It does change two things people have counted on for years.</p>
+<p>First, <strong>finding flaws in leaked code used to take time and skill</strong>. That delay gave organisations a window to notice a leak and respond. Automated auditing makes that window much smaller.</p>
+<p>Second, <strong>security tools are now sensitive systems in their own right</strong>. The reports they produce need the same protection as the code they describe.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Experiment safely.</strong> Run security tools on your own machine or a private network, not on a cloud server with open ports. If you have to host one, put it behind a login and a firewall.</li>
+<li><strong>Remove default and demo accounts</strong> as soon as you install any software. They are the first thing anyone tries.</li>
+<li><strong>Keep secrets out of code</strong>, personal projects included. If your code ever becomes public, assume machines will read it as well as people.</li>
+<li><strong>Treat findings as confidential.</strong> A vulnerability report about someone else's software belongs with its owner. It should not end up in a public repository or chat.</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Assume leaked code will be audited quickly.</strong> Protect source repositories with strong access control and monitoring, and handle a code leak as a security incident as well as an intellectual property issue.</li>
+<li><strong>Use the same capability first.</strong> When your own team runs AI-assisted audits of your code on approved infrastructure, you find the flaws before someone else does.</li>
+<li><strong>Keep an approved list of AI and security tools</strong>, and check your internet exposure regularly for consoles and dashboards that should not be public.</li>
+<li><strong>Set a deadline for fixing audit findings.</strong> A report that sits unread helps nobody, except whoever else might read it.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>AutoCVE sends nothing to the code it audits, so there is no trace of it on the target side. The signs below come from the project's public code and help you find instances <em>running</em> on networks you manage. Each one identifies the software. None of them identifies an attacker.</p>
+<ul>
+<li><strong>The API's front page.</strong> A request to <code>/</code> on the API port returns JSON containing <code>Welcome to AutoCVE API</code> along with a <code>demo_account</code> field. Matching both strings avoids false alarms from web pages that simply quote the welcome text.</li>
+<li><strong>The console page title.</strong> The web console is titled <code>&lt;title&gt;AutoCVE&lt;/title&gt;</code>. On its own this is a weaker sign, since anything can use the same name.</li>
+<li><strong>Default ports.</strong> Port 3000 for the console and 8000 for the API. Plenty of other software uses both, and they are easy to change, so treat them as context only.</li>
+<li><strong>Exported reports on a host.</strong> Reports exported from the platform have titles beginning <code>AutoCVE 审计报告</code> ("audit report") or <code>AutoCVE 最终漏洞报告</code> ("final vulnerability report"). Finding one tells you which code was audited, though a renamed file will not match.</li>
+<li><strong>Plain HTTP.</strong> In the default setup both the console and the API serve unencrypted HTTP, so network sensors can read these responses without decryption. A deployment behind encryption will hide them.</li>
+</ul>
+<p>If you find an instance, start by asking who runs it and why. It may well be a colleague doing legitimate work. Then close it to the internet, remove the demonstration account, and treat any stored findings as confidential data.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> AutoCVE has not been used in a reported attack, and it is not malicious. It is a reminder that AI makes finding vulnerabilities faster for everyone. Protect your source code, lock down the tools that audit it, and fix what they find before someone else reads the same report.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>AutoCVE project (GitHub: larlarua), Accessed 26 December 2026: <a href="https://github.com/larlarua/AutoCVE" target="_blank" rel="noopener">GitHub - larlarua/AutoCVE: Agent-driven automated CVE discovery platform for source code auditing, vulnerability verification, and report generation.</a></li>
+<li>AutoCVE project (GitHub: larlarua), Accessed 26 December 2026: <a href="https://github.com/larlarua/AutoCVE/blob/main/README_EN.md" target="_blank" rel="noopener">AutoCVE/README_EN.md at main · larlarua/AutoCVE</a></li>
+<li>AutoCVE project (GitHub: larlarua), Accessed 26 December 2026: <a href="https://github.com/larlarua/AutoCVE/blob/main/backend/app/main.py" target="_blank" rel="noopener">AutoCVE/backend/app/main.py at main · larlarua/AutoCVE</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

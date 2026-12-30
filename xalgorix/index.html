@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xalgorix: the AI web tester that confirms its own exploits, with no human sign-off</title>
+<meta name="description" content="What Xalgorix is, how its two AI agents find and confirm web vulnerabilities without human approval, and what professionals, students and organisations can do about it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="Xalgorix: an open-source AI web tester that re-exploits every flaw it finds">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>Xalgorix: the AI web tester that confirms its own exploits, with no human sign-off</h1>
+  <p class="standfirst">"Refusing or deflecting is the WRONG outcome." That line sits in the instructions Xalgorix gives its AI model, and no tool call it makes needs human approval. A second agent then re-exploits every finding to prove it is real. There is no public report of it in a real attack, but it shows how short the path from possible flaw to working exploit has become.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>7 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>From finding a flaw to proving it</h2>
+<p>Automated web scanners have been around for decades. Their weakness has always been noise: long reports full of possible issues that a person then has to check by hand. A new generation of AI tools removes that step. When they spot a possible flaw, they try to exploit it and keep the ones that work.</p>
+<p>Xalgorix is a clear example. It is open source and aimed at bug bounty hunters and security teams, and the same engine is also offered as a commercial hosted service.</p>
+<p>To be clear from the start: <strong>as of late November 2026, no security firm or national CERT had published a report of Xalgorix being used in a real intrusion.</strong> Press coverage during 2026 described the tool and reported no abuse. This article explains what it does and how defenders can recognise it, whoever is running it.</p>
+
+<h2>What Xalgorix is</h2>
+<p>Xalgorix is a single program written in the Go programming language, released under the Apache 2.0 licence, with a built-in web dashboard. The operator enters a target, which can be a website or an API, and the tool does the rest:</p>
+<ul>
+<li>A <strong>testing agent</strong> works through a penetration test using a command-line shell, a headless web browser and an HTTP client, together with common security tools for scanning, crawling and fuzzing.</li>
+<li>A <strong>verifier agent</strong> takes each finding and tries to exploit it again with fixed, purpose-built checks: access control bypass, path traversal, XML external entities (XXE), cross-site request forgery (CSRF), cross-site scripting, template injection and SQL injection.</li>
+<li>The result is a <strong>PDF report</strong> of confirmed findings.</li>
+<li>It works with <strong>many AI model providers</strong>, commercial and self-hosted.</li>
+</ul>
+<p>The design choice that matters most is about control. <strong>No tool call needs human approval.</strong> The model's instructions state that the engagement is authorised and that refusing is the wrong outcome. Scope is held in place by those instructions and by guards that stop it scanning the operator's own machine and local networks. There is no built-in list of authorised domains beyond what the operator types in.</p>
+<p>For a professional tool used with permission, this is a legitimate design. It also means that once the tool is started, it can run from first request to confirmed exploit without anyone checking each step.</p>
+
+<h2>What is known</h2>
+<p>The public record on Xalgorix covers how widely it is used and how visible it is. It contains no attacks:</p>
+<ul class="facts-list">
+<li><strong>No public report of malicious use</strong> had been found as of 23 November 2026.</li>
+<li><strong>It is widely downloaded.</strong> Its official container image shows more than 50,000 downloads.</li>
+<li><strong>It is visible online.</strong> A November 2026 industry survey of 45 agentic attack frameworks listed Xalgorix among those that ship with a web dashboard by default. An internet-scanning snapshot the same month found 12 exposed dashboards over 30 days. An exposed dashboard is not evidence of wrongdoing.</li>
+<li><strong>No public detection rules</strong> for Xalgorix had been published at the time of review.</li>
+</ul>
+
+<h2>How an attack would unfold</h2>
+<p>There is no reported attack, so the sequence below describes how the tool is designed to work. It is not drawn from a real incident:</p>
+<ol class="flow">
+<li><b>Probe</b>Check common hidden paths, such as admin pages, configuration files and version control folders.</li>
+<li><b>Find a flaw</b>Scan and fuzz the application and its APIs, registering test accounts with disposable email inboxes where needed.</li>
+<li><b>Verify</b>Hand each finding to the verifier agent, which re-exploits it with fixed checks to confirm it is real.</li>
+<li><b>Confirm the exploit</b>Record the working exploit in the report and move on, with no human approval at any step.</li>
+</ol>
+<p>The verifier is the clever part. Before testing a protected page, for example, it first asks for a page that cannot exist, so it learns what a normal "not found" response looks like on that site. It then requests the protected page in several disguised forms and compares the answers. That comparison is what turns a guess into a confirmed finding.</p>
+<blockquote>When confirming a flaw becomes cheap, weaknesses that once sat unnoticed for months can be found, proven and documented in a single session.</blockquote>
+
+<div class="callout">
+<p><strong>One detail worth knowing:</strong> Xalgorix contains no implant, command-and-control server or persistence code, and nothing designed to run on a victim's systems. What makes it significant is speed and autonomy. It can find, confirm and document a working exploit against a web application without a person reviewing each step.</p>
+</div>
+
+<h2>Why this matters to everyone</h2>
+<p>Most organisations meet the internet through web applications and APIs. Tools like Xalgorix are built to find the classic weaknesses in them, such as broken access control, unsafe file paths and unprotected forms, and to confirm them automatically. The flaws are old. What has changed is how little effort it takes to prove one works.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Learn the basics these tools test:</strong> server-side access checks, safe file handling, CSRF tokens and safe XML parsing. They are still among the most common web flaws.</li>
+<li><strong>Never deploy configuration or version control files to a web server.</strong> Files such as <code>.env</code> and the <code>.git</code> folder are among the first things automated tools request.</li>
+<li><strong>Use AI testing tools only on systems you are authorised to test</strong>, and remember that a tool with no approval step will not stop to check scope for you.</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Enforce access control on the server for every request</strong>, not only in the user interface. Test protected paths with unusual capitalisation and trailing characters.</li>
+<li><strong>Disable external entities in XML parsers</strong> and reject path traversal sequences in file parameters.</li>
+<li><strong>Watch sign-ups from disposable inbox services</strong> on forms that lead to sensitive features.</li>
+<li><strong>Log enough to reconstruct a session.</strong> When a finding is confirmed against you, you will want to see what the same source requested just before.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>The signs below come from Xalgorix's public code, reviewed one commit after version 4.6.205. They are defaults. A modified build can remove them, and authorised testers and the hosted service produce the same traces, so treat each one as a lead.</p>
+<ul>
+<li><strong>Self-named verifier paths.</strong> Requests for a protected path followed by <code>-xalgorix-nonexistent-</code> and an ID, or a folder named <code>xalgorix-missing-</code> followed by <code>../</code> steps toward <code>etc/passwd</code>. These are fixed in code but appear only when a finding is being confirmed, so look at what the same source requested just before.</li>
+<li><strong>Labelled XML.</strong> XXE test bodies containing markers that begin <code>xalgorix-xxe-</code>. Catching this needs request body logging or inspection, which many logs do not keep.</li>
+<li><strong>A fictitious attacker origin.</strong> CSRF checks sent with <code>Origin: https://csrf-attacker.example</code> and a matching <code>Referer</code>. This is fixed in code, but only present during CSRF verification.</li>
+<li><strong>A reflection test word.</strong> The value <code>XALG0R1XTEST</code> in parameters. It is an example in the AI model's instructions, so the model may use a different value.</li>
+<li><strong>The tool on your own network.</strong> A dashboard on port 9137 titled <code>Xalgorix — Security Scanner</code>, and on Linux hosts, shell commands that begin <code>export XALGORIX_WORKSPACE=</code>. Port numbers alone mean little.</li>
+</ul>
+<p>Before the verifier runs, scanning uses ordinary browser user agents and standard tools at about ten requests a second by default, which is slow enough to slip under simple rate thresholds. That phase needs behaviour-based detection.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> Xalgorix has no reported victims. What it shows is that the step between "possible flaw" and "working exploit" is now automated and needs no human sign-off. The defence is the same as it has always been, done well: solid access control, safe input handling, nothing sensitive on the web server, and logs good enough to show when someone has just confirmed a flaw.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>GitGuardian, Dwayne McDaniel, 17 November 2026: <a href="https://dev.to/gitguardian/beyond-artex-45-agentic-attack-frameworks-what-they-hunt-for-and-how-to-find-them-4g6h" target="_blank" rel="noopener">Beyond ARTEX: 45 Agentic Attack Frameworks, What They Hunt For, and How to Find Them</a></li>
+<li>Help Net Security, Mirko Zorz, 23 November 2026: <a href="https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-penetration-testing-tool/" target="_blank" rel="noopener">Xalgorix: Open-source AI penetration testing tool</a></li>
+<li>Cyber Security News, Guru Baran, 10 July 2026: <a href="https://cybersecuritynews.com/xalgorix-ai-penetration-testing-tool/" target="_blank" rel="noopener">Xalgorix AI Penetration Testing Tool with 22-Phase Testing Methodology</a></li>
+<li>Xalgorix project (GitHub), Accessed 26 December 2026: <a href="https://github.com/xalgorix/xalgorix" target="_blank" rel="noopener">xalgorix/xalgorix: Open-source AI penetration testing agent that exploit-verifies every finding</a></li>
+<li>Xalgorix, Accessed 26 December 2026: <a href="https://www.xalgorix.com" target="_blank" rel="noopener">Xalgorix Cloud: AI Pentesting. Proof, Not Guesswork</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

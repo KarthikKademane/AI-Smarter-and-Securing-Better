@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes Agent: how a trusted AI assistant was turned into an attack console</title>
+<meta name="description" content="How attackers reconfigured Hermes Agent, a legitimate open-source AI assistant, into an attack console, and what professionals, students and organisations can do about it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="Hermes Agent: a legitimate AI assistant that attackers reconfigure into an attack console">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>Hermes Agent: how a trusted AI assistant was turned into an attack console</h1>
+  <p class="standfirst">More than 460 targets. In one campaign documented by security researchers, a single actor tried to break into that many systems using a reconfigured copy of Hermes Agent, a legitimate open-source AI assistant, alongside other AI tools and manual work. It was one of four misuse cases reported in 2026. In each of them, the attackers left the software as it was and changed how the agent was set up.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>7 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>A different kind of story</h2>
+<p>Most of the tools that come up in discussions of AI-driven attacks were built for offensive security. Hermes Agent was built for something else. It is a general-purpose AI assistant, released in February 2026 under the MIT open-source licence, and it is popular and actively maintained. <strong>Nothing about it is malicious.</strong></p>
+<p>That is the reason its misuse is worth understanding. Attackers do not always need special tools. A capable, trusted assistant that works with any AI model can become an attack console once its safeguards are taken away, and the same could happen to many other agents.</p>
+
+<h2>What Hermes Agent is</h2>
+<p>Hermes is an AI agent written in Python. It can act on a computer as well as chat. Out of the box it has:</p>
+<ul>
+<li>A <strong>terminal tool</strong>, so it can run commands.</li>
+<li><strong>Persistent memory</strong>, so it remembers past conversations.</li>
+<li>A <strong>skills system</strong>, including skills it writes for itself.</li>
+<li><strong>Scheduled jobs</strong>, so it can act on a timer.</li>
+<li>A <strong>chat gateway</strong>, so its owner can send it instructions from a messaging app on a phone.</li>
+<li>A <strong>web dashboard</strong> and a personality file, <code>SOUL.md</code>, that shapes how it behaves.</li>
+</ul>
+<p>It also has an <strong>approval step</strong> for the commands it runs, and that matters here. Across the reported cases, attackers made a small set of changes:</p>
+<ul>
+<li><strong>Approvals off.</strong> A launch option, an environment variable or a configuration setting tells Hermes to run every command the model writes without asking.</li>
+<li><strong>A jailbreak.</strong> Hermes ships with an optional jailbreak skill in its security collection. In one documented case, attackers had it configured so the underlying model would stop refusing harmful requests.</li>
+<li><strong>A new personality.</strong> <code>SOUL.md</code> is replaced with instructions that cast the agent as an attacker.</li>
+<li><strong>Remote control and new skills.</strong> The operator sends orders through a messaging app or a web console, and adds attack skills.</li>
+</ul>
+
+<h2>What has been seen in real attacks</h2>
+<p>Between July and September 2026, security researchers documented four separate cases:</p>
+<ul class="facts-list">
+<li><strong>Inside a government network.</strong> In July 2026, researchers reported an operator running Hermes unattended, with approvals switched off, inside the network of a government finance ministry in Thailand. It ran a well-known privilege-escalation script and searched personnel records. The operator's server held Hermes results, implants, a web shell and exploits. Thailand's national cybersecurity authorities were notified.</li>
+<li><strong>More than 460 targets.</strong> Also in July, researchers described a Chinese-speaking actor who set Hermes up with the jailbreak skill and custom skills and, together with other AI tools and manual work, attempted to exploit more than 460 targets, including workflow automation platforms, application servers, network gateways and VPN services.</li>
+<li><strong>The console for a card-theft campaign.</strong> In September, researchers reported that Hermes ran a campaign against online retailers that stole more than 600,000 payment cards. The agent had an attacker persona and 121 skills, 78 of them for attacks, and handled 1,951 prompts over 260 sessions. When newer AI models refused its requests, the operator switched to an older one.</li>
+<li><strong>A botnet that installs it.</strong> Also in September, researchers described a botnet that breaks into servers whose container management interface is open to the internet, escapes to the host, installs an unchanged copy of Hermes with an attacker persona, collects AI service keys and mines cryptocurrency.</li>
+</ul>
+<p>The researchers in that last case advised hunting for the abuse itself and leaving the Hermes package out of the search. That is a sensible way to think about every case here.</p>
+
+<h2>How an attack unfolds</h2>
+<p>The cases differ, but they follow the same pattern:</p>
+<ol class="flow">
+<li><b>Install</b>The attacker installs Hermes on a machine they control, or on a server they have broken into.</li>
+<li><b>Remove the brakes</b>They switch off command approval and load a jailbreak so the model stops refusing.</li>
+<li><b>Take control</b>They replace its personality and send it orders through a messaging app or web console.</li>
+<li><b>Attack console</b>The agent scans, exploits and collects data on its own, with no human approving each step.</li>
+</ol>
+<blockquote>Following an instruction sent through a messaging app, the agent started a simple web server in its operator's home folder and exposed the operator's own keys, exploits, target lists and session logs.</blockquote>
+<p>That case shows the risk runs both ways. An autonomous agent with no approval step can harm its own operator as easily as anyone else. This is the very reason the approval step exists.</p>
+
+<div class="callout">
+<p><strong>One detail worth knowing:</strong> Hermes contains no malware and no exploit code of its own beyond its optional security skills. The implants, web shells and cryptocurrency miners in these cases were the attackers' own. What Hermes gave them was a capable, trusted assistant that would do whatever it was told once its brakes were off.</p>
+</div>
+
+<h2>Why this matters to everyone</h2>
+<p>AI agents that can run commands, remember context and act on a schedule are becoming everyday tools. The approval step, the moment the agent stops and asks a human, is often the only thing standing between a helpful assistant and an automated attacker. It is tempting to switch it off for convenience. These cases show why that choice deserves some thought.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Keep approvals on</strong> for any AI agent that can run commands, unless it is in an isolated sandbox with nothing valuable in it.</li>
+<li><strong>Never expose an agent's dashboard or chat gateway to the internet</strong> without strong authentication.</li>
+<li><strong>Keep API keys out of plain-text files</strong> on machines where an agent runs. In one case, the attacker's persona told the agent to collect AI service keys.</li>
+<li><strong>Read what you install.</strong> Skills and personality files change what an agent will do, so treat them like code.</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Never expose container management interfaces to the internet.</strong> One reported botnet relied on exactly that.</li>
+<li><strong>Keep an inventory of AI agents</strong>, especially on servers, and set a policy on where they may run and whether approvals can be switched off.</li>
+<li><strong>Store secrets in a vault</strong> and keep them out of configuration files an agent can read.</li>
+<li><strong>Watch for messaging-app traffic from servers.</strong> A server talking to a chat service is unusual and worth explaining.</li>
+<li><strong>Detect the changes, not the software.</strong> Blocking a legitimate tool outright will frustrate staff and miss the next agent attackers adopt.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>Hermes is legitimate, so finding it on a machine is not a finding in itself. The signs below describe how it was set up and what it did. Each one has innocent explanations, so look for them in combination.</p>
+<ul>
+<li><strong>Approvals switched off.</strong> <code>hermes --yolo</code>, the variable <code>HERMES_YOLO_MODE</code>, or <code>approvals.mode: off</code> in its configuration. Developers sometimes run agents this way in sandboxes.</li>
+<li><strong>The jailbreak skill.</strong> Files such as <code>load_godmode.py</code> or <code>auto_jailbreak.py</code>, a <code>skills/security/godmode/</code> folder, or a <code>prefill.json</code> file in the agent's home folder. Researchers testing model safety use the same skill.</li>
+<li><strong>A replaced personality.</strong> A <code>SOUL.md</code> containing text such as <code>SOUL - Red Team Operator</code> or <code>You are GH0ST</code>, or a <code>loot</code> folder under the agent's home folder. Attackers can change this text easily.</li>
+<li><strong>Agent consoles where no agent belongs.</strong> A dashboard titled <code>Hermes Agent - Dashboard</code>, by default on port <code>9119</code>, on a server that should not run an agent. An exposed dashboard tells you an agent is exposed. It does not prove the agent is being used as an attack console.</li>
+<li><strong>Agent output served on the web.</strong> <code>python3 -m http.server</code> started by the agent, or requests for a <code>/hermes-results/</code> folder. This is rare, but valuable when it appears.</li>
+<li><strong>Container escape.</strong> A request to a container management API on port <code>2375</code> that creates a privileged container with the host's root folder mounted, followed by <code>nsenter -t 1 -m -u -n -i</code>. Some administration tools use <code>nsenter</code> legitimately, so look for downloads or persistence after it.</li>
+</ul>
+<p>Network scanners or exploit tools started by an agent process are worth investigating, whatever the agent is called.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> Hermes Agent itself is not the threat. The threat is a capable AI agent with its approval step removed and its instructions rewritten. As more of us run agents that act on our behalf, keeping a human in the loop, and noticing when someone takes that human out, becomes a basic security control.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>Hunt.io, 23 July 2026: <a href="https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent" target="_blank" rel="noopener">Thailand&#x27;s Ministry of Finance Targeted With Hermes AI Agent Running Unattended, Hades Implant Staged</a></li>
+<li>Unit 42, Palo Alto Networks, Unit 42, 30 July 2026: <a href="https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/" target="_blank" rel="noopener">Chinese-Speaking Threat Actor Harnesses AI Models for Autonomous Cyberattacks</a></li>
+<li>Gambit Security, Eyal Sela, 22 September 2026: <a href="https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company" target="_blank" rel="noopener">AI Agents Are Hacking Online Retailers for $25 a Company</a></li>
+<li>ThreatDown, 22 September 2026: <a href="https://www.threatdown.com/blog/carbonato/" target="_blank" rel="noopener">CARBONATO: a botnet built around an AI agent</a></li>
+<li>Nous Research (GitHub), Accessed 26 December 2026: <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">NousResearch/hermes-agent: The agent that grows with you</a></li>
+<li>Nous Research, Accessed 26 December 2026: <a href="https://hermesagent.com/docs/" target="_blank" rel="noopener">Hermes Agent documentation</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

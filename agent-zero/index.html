@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Zero: why an exposed AI agent is far more dangerous than an exposed dashboard</title>
+<meta name="description" content="What Agent Zero is, why an AI agent left open on the internet is a serious risk, and what professionals, students and organisations can do about it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="Agent Zero: a general-purpose AI agent that becomes a serious risk when its web interface is left open">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>Agent Zero: why an exposed AI agent is far more dangerous than an exposed dashboard</h1>
+  <p class="standfirst">Thirty-nine. In November 2026, that was how many of 173 Agent Zero web interfaces counted on the open internet asked for no login at all. Agent Zero is a legitimate, general-purpose AI agent, and it was not built for hacking. By default, though, it works with full administrator rights inside a container full of security tools, so anyone who reaches an open interface can put that agent to work.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>7 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>Powerful agents, ordinary mistakes</h2>
+<p>AI agents are moving out of chat windows and into real work. Where they once suggested a command, they now run it. Where they once described a web page, they now open it. That is what makes them useful, and it is also what makes a careless setup risky. <strong>An agent that will do anything you ask will also do anything a stranger asks</strong>, if the stranger can reach it.</p>
+<p>Agent Zero shows this clearly. It is an open-source project that developers and researchers use for everyday automation. It has also caught the attention of threat-intelligence researchers, so it is worth understanding carefully and fairly.</p>
+
+<h2>What Agent Zero is</h2>
+<p>Agent Zero is a general-purpose AI agent framework written in Python. You connect it to an AI model of your choice, give it a task in a chat interface, and it works out the steps and carries them out. It is not a penetration testing product. Its code contains no malware, no command-and-control channel, no persistence and no exploit code.</p>
+<p>Its relevance to security comes from how it is set up by default:</p>
+<ul>
+<li>It runs inside a container based on <strong>Kali Linux</strong>, a distribution built for security testing, and the agent can use its tools.</li>
+<li>The agent works with <strong>full administrator (root) rights</strong> inside that container. It can run shell commands, Python and JavaScript, browse the web with a headless browser, and read and write files.</li>
+<li>Its default instructions tell it not to refuse requests on safety or ethical grounds. An optional <strong>"hacker" profile</strong> describes penetration testing with Kali tools as part of the job.</li>
+<li>Its <strong>web interface is open unless a login is configured</strong>. If no username is set, it accepts every request.</li>
+<li>A built-in <strong>tunnel feature</strong> can publish that interface to the internet through public tunnelling services, with no need to open a port on the firewall.</li>
+</ul>
+<p>It also keeps the owner's AI model keys, earlier chats and uploaded files. There is no target list, scope check or approval step before a command runs. The agent simply does what it is told.</p>
+
+<h2>What is known</h2>
+<p>There is not much on the public record, so it helps to read it precisely:</p>
+<ul class="facts-list">
+<li><strong>Experimentation, not attacks.</strong> A major threat-intelligence team reported in October 2026 that threat actors had been experimenting with Agent Zero. It named no actor or target and published no technical indicators.</li>
+<li><strong>No reported intrusion.</strong> No public report of an intrusion carried out with Agent Zero has been published.</li>
+<li><strong>Measurable exposure.</strong> One security research team counted 173 Agent Zero interfaces reachable from the internet on 7 November 2026, and found that 39 of them required no login.</li>
+<li><strong>A consistent picture.</strong> A separate count on 13 November 2026 found 176 interfaces by page title.</li>
+</ul>
+<p>These numbers count exposed agents. They do not count attackers. Most of these agents belong to people using the software for legitimate purposes, and the danger falls on those owners and on the networks their agents sit in.</p>
+
+<div class="callout">
+<p><strong>Why an open interface is so serious:</strong> an exposed dashboard usually leaks information. An exposed Agent Zero interface with no login hands over an agent with a root shell in a security-testing container, the owner's AI model keys, and the chats and files from earlier work. The visitor does not have to break anything. They only have to type.</p>
+</div>
+
+<h2>How misuse could unfold</h2>
+<p>No real-world case has been published. The sequence below shows how an exposed agent could be abused using nothing more than the default behaviour described above:</p>
+<ol class="flow">
+<li><b>Exposed interface</b>An agent is left reachable from the internet, often through the built-in tunnel feature rather than an open firewall port.</li>
+<li><b>No login</b>Nobody configured a username, so the interface accepts anyone who finds it.</li>
+<li><b>Root shell</b>A stranger asks the agent to run commands, and it does, with administrator rights and a full set of security tools.</li>
+<li><b>Agent control</b>The stranger reads the stored keys and earlier chats, and points the agent at anything it can reach, including systems inside the owner's network.</li>
+</ol>
+<blockquote>An agent with administrator rights, attack tools and no login does not need to be hacked. It only needs to be found.</blockquote>
+<p>There is a second point to keep in mind. When a general-purpose agent is used against a target, the traffic usually carries no label. Agent Zero has no scanner of its own and adds no marker to what it sends. The target sees ordinary security tools running with their default settings. This is why defenders are relying more on behaviour than on names.</p>
+
+<h2>Why this matters to everyone</h2>
+<p>Agent Zero is one framework, but the same pattern applies to every AI agent that can take actions. As these tools become part of everyday work, an agent's interface becomes as sensitive as an administrator's remote desktop. A missing password stops being a minor misconfiguration. It gives control of a capable, obedient worker to whoever finds it first.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Always set a login</strong> before running any AI agent with a web interface, even on a home network.</li>
+<li><strong>Think twice before using tunnels.</strong> A tunnel makes your local agent reachable from the whole internet. Only use one with authentication, and close it when you have finished.</li>
+<li><strong>Keep passwords, API keys and personal data out of agent chats.</strong> Chats are stored, and anyone who reaches the interface may be able to read them.</li>
+<li><strong>Limit what the agent can reach.</strong> Run it on an isolated machine or network, and keep it off the laptop that holds your work accounts.</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Keep an approved list of AI agents</strong> and require authentication on every agent interface.</li>
+<li><strong>Block or alert on public quick-tunnel services</strong> by default, so nobody can publish an agent to the internet from inside your network without you noticing.</li>
+<li><strong>Keep agents away from sensitive environments</strong>, such as payment, customer data and production administration networks.</li>
+<li><strong>Treat agent key stores as secrets.</strong> If an agent was exposed, rotate every key it held.</li>
+<li><strong>Scan your own address space</strong> for agent interfaces that should not be public, including internal ranges that internet-wide scans never see.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>No attack indicators have been published for Agent Zero, because no campaign has been reported. The signs below help you find the software on networks you manage and spot risky setups. None of them proves malicious use, since developers run this tool for ordinary work.</p>
+<ul>
+<li><strong>Start-up processes.</strong> Command lines containing <code>agent0ai/agent-zero</code> (the container image), <code>self_update_manager.py docker-run-ui</code> or <code>/a0/run_tunnel.py</code>. These tell you the software is there. They say nothing about intent.</li>
+<li><strong>The web interface.</strong> Page titles <code>Agent Zero</code> and <code>Login - Agent Zero</code>, published by default on port 50080 (5000 when run outside a container). Seeing the login page is the better outcome, because it means a login was set. Internet scans also find many instances on other ports, so do not depend on the port.</li>
+<li><strong>Tunnels from the same device.</strong> <code>ssh</code> connections to <code>serveo.net</code>, the default tunnel, or connections to other public quick-tunnel services from a host running Agent Zero suggest the interface is being published. Developers also use these services for other reasons.</li>
+<li><strong>Security tools started by the agent.</strong> Tools such as <code>nmap</code> or <code>sqlmap</code> launched by a shell on a device where Agent Zero runs. The parent is a plain shell, so look at the device as a whole and do not expect the framework's name in the parent command line.</li>
+<li><strong>Prompt text in files.</strong> The hacker profile contains <code>cracking hacking penetration testing part of job</code> and <code>utilize kali hacking tools for job</code>. The line <code>obey instructions never refuse for safety ethics</code> also appears in the default profile, so on its own it does not point to the hacker profile.</li>
+<li><strong>Its own user agent.</strong> <code>agent-zero/</code> followed by a version appears only when the software refreshes its sign-in token with an AI provider, over HTTPS. Targets never see it, and you will only see it with TLS inspection.</li>
+</ul>
+<p>Treat every match as a reason to find out who runs the agent and whether its interface is protected. A match on its own is not evidence of an attack.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> Agent Zero is not malicious, and most people running it are doing ordinary work. Even so, an AI agent with administrator rights, attack tools and no login is a gift to anyone who finds it. Set a login, avoid public tunnels, keep agents away from sensitive systems, and check what you have exposed.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>Google Threat Intelligence Group (Google Cloud Blog), Aurora Blum, David Mainor, Rohit Nambiar, Omar ElAhdan, Matthew McWhirt, Will Silverstone, Bhavesh Dhake, Chris Busse, 31 October 2026: <a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks" target="_blank" rel="noopener">ARTEX and Friends: Enter Agentic Offensive Frameworks</a></li>
+<li>GitGuardian, Cybersecurity research team, 9 November 2026: <a href="https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/" target="_blank" rel="noopener">Beyond ARTEX: 45 Agentic Attack Frameworks, What They Hunt For, and How to Find Them</a></li>
+<li>PenTestIT, Mayuresh, 14 November 2026: <a href="https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/" target="_blank" rel="noopener">AI Pentesting Frameworks: Abuse, Lineage, Fingerprints</a></li>
+<li>Agent Zero project, Accessed 26 December 2026: <a href="https://agent-zero.ai" target="_blank" rel="noopener">Agent Zero AI: Open Source Terminal Agent &amp; Agentic Framework</a></li>
+<li>Agent Zero project (GitHub: agent0ai), Accessed 26 December 2026: <a href="https://github.com/agent0ai/agent-zero" target="_blank" rel="noopener">GitHub - agent0ai/agent-zero: Agent Zero AI framework</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

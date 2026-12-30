@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTEX: the AI framework that turns one attacker into a team</title>
+<meta name="description" content="What ARTEX is, how AI agents use it to carry out intrusions, and what professionals, students and organisations can do about it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="ARTEX: an open-source framework that lets AI agents plan and carry out cyber intrusions">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>ARTEX: the AI framework that turns one attacker into a team</h1>
+  <p class="standfirst">Five minutes. In one documented case, that is how long an AI agent took to go from searching public code for exposed client secrets to taking data out of a cloud key vault. ARTEX, an open-source framework now seen in real attacks by state-backed and criminal groups, shows how quickly the attacker's job is being automated.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>8 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>A new kind of attacker tool</h2>
+<p>For years, a cyberattack needed a skilled person at the keyboard: someone to look for weaknesses, try passwords, read the results and decide what to do next. A new class of software is changing that. <strong>Agentic offensive frameworks</strong> hand those decisions to AI agents, which plan the steps, run real attack tools, read the output and keep going until they reach a goal.</p>
+<p>On 30 November 2026, the US Cybersecurity and Infrastructure Security Agency (CISA) published an alert on defending against the malicious use of these frameworks and named five of them. ARTEX was one.</p>
+
+<h2>What ARTEX is</h2>
+<p>ARTEX is an open-source framework written in the Go programming language. An operator opens a web console, describes a goal, and the software does the rest:</p>
+<ul>
+<li>A <strong>planner agent</strong> breaks the goal into smaller tasks.</li>
+<li>A pool of <strong>worker agents</strong>, three by default, picks up those tasks.</li>
+<li>Each worker runs <strong>ordinary security tools</strong>: web crawlers and vulnerability scanners, a SQL injection tool, a directory guesser, a network scanner and a headless web browser.</li>
+<li>Each worker runs one command, waits while the AI model decides what the output means, then runs the next command.</li>
+<li>When it hits something only a human can handle, such as a CAPTCHA, an email code or a multi-factor authentication (MFA) prompt, it <strong>asks the operator</strong> and waits.</li>
+</ul>
+<p>Put simply, one person can now direct an intrusion that would once have needed a team. And the agents do not get tired.</p>
+
+<h2>What has been seen in real attacks</h2>
+<p>Since August 2026, security researchers and US law enforcement have documented ARTEX being used against real organisations:</p>
+<ul class="facts-list">
+<li><strong>State-backed groups</strong> linked to more than one country have added ARTEX to their toolkits, including espionage groups running global campaigns.</li>
+<li><strong>Financially motivated criminals</strong> have used it, including against the financial sector, and an extortion group has used it in its operations.</li>
+<li><strong>One large campaign</strong> combined ARTEX with a software supply chain compromise, getting in through applications that victims already trusted.</li>
+<li><strong>The FBI</strong> issued a public service announcement about it on 5 December 2026.</li>
+</ul>
+<p>The code is public, so it has been copied and adapted. Defenders should expect to meet versions of it under other names.</p>
+
+<h2>How an attack unfolds</h2>
+<p>The documented intrusions follow a pattern worth knowing, because it is not unique to ARTEX:</p>
+<ol class="flow">
+<li><b>Find a secret</b>An exposed key or password in a public code repository, a leaked configuration file or a web server.</li>
+<li><b>Get in</b>Use it to sign in, or try passwords against login pages at machine speed.</li>
+<li><b>Probe the apps</b>Map web applications and APIs quickly and test them for flaws.</li>
+<li><b>Take control</b>Reach cloud secret stores, servers or administrator rights.</li>
+</ol>
+<blockquote>In one documented case, an AI agent went from searching public code for client secrets to taking data from a cloud key vault in five minutes.</blockquote>
+<p>Speed is what matters here. In one large campaign, attackers went from first targeting to privileged cloud access in under three hours. In December 2026, researchers also described a software supply chain attack by a framework that may be derived from ARTEX: credential-stealing scripts were pushed through a vendor's software updater to more than a thousand devices at hundreds of organisations over two days.</p>
+
+<div class="callout">
+<p><strong>One detail worth knowing:</strong> the ARTEX code itself contains no password-spraying module, no cloud-specific attack tools and no step for staying hidden on a system. Those behaviours come from what operators and AI models choose to do with the general-purpose tools it provides. That flexibility is what makes agent-driven attacks so hard to predict.</p>
+</div>
+
+<h2>Why this matters to everyone</h2>
+<p>You do not need to work in security to be part of the attack surface. Agent-driven attacks begin with the basics: a key someone pushed to a public repository, a reused password, an MFA prompt someone approved without thinking. The change is in how fast an attacker can find and use those mistakes.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Never put keys, tokens or passwords in code.</strong> Use environment variables or a secrets manager, and check your public repositories for anything already committed. A key in old history is still a working key until it is changed.</li>
+<li><strong>Use a password manager</strong> and a different password for every account.</li>
+<li><strong>Prefer phishing-resistant MFA</strong>, such as passkeys or security keys, wherever it is offered.</li>
+<li><strong>Never approve an MFA prompt you did not start.</strong> Agents pass those prompts to a human operator who is counting on you to tap "approve".</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Keep secrets out of code and configuration files.</strong> Store them in a vault, rotate them, and scan repositories automatically.</li>
+<li><strong>Use short-lived cloud credentials</strong> instead of long-term access keys.</li>
+<li><strong>Enforce phishing-resistant MFA</strong> on every login, including service and administrator accounts.</li>
+<li><strong>Plant decoy credentials:</strong> fake keys and accounts that no legitimate person ever uses. An attacking agent that finds them will try them, and any use is a high-confidence alert.</li>
+<li><strong>Plan to respond in minutes, not days.</strong> Automate containment steps such as revoking sessions and rotating keys.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>Researchers have published several signs of ARTEX activity. None of them is proof on its own, and names change, so treat each one as a lead and look at behaviour as well.</p>
+<ul>
+<li><strong>A reader that skips pictures.</strong> ARTEX's page-reading tool sends requests with the user agent <code>norma/0.4</code>, uses only GET and never fetches JavaScript, stylesheets, images or fonts, which every real browser does.</li>
+<li><strong>A "door that cannot exist".</strong> Before guessing paths, agents have requested placeholder paths such as <code>/zzz-nonexistent-xyz123</code> to learn what "not found" looks like on that site.</li>
+<li><strong>Self-labelled work.</strong> Agents often name what they create after the tool, such as user agents beginning with <code>artex-</code>.</li>
+<li><strong>Machine rhythm.</strong> Password attempts at a steady pace of about one per second, and one client requesting 100 or more different paths with 50 or more client errors in a single minute.</li>
+<li><strong>Consoles on your own network.</strong> The web console listens on port 8787 and a recording proxy on 8788 by default.</li>
+<li><strong>Stages in quick succession.</strong> Reconnaissance, credential access and cloud access from the same source within minutes is a strong sign of an automated attacker of any kind.</li>
+<li><strong>Endpoint detection.</strong> At least one major endpoint protection product reports ARTEX activity as <code>Behavior:Win64/ArtexAI</code>.</li>
+</ul>
+<p>Remember that authorised penetration testers may use the same tool. Keep a list of approved testing sources and exclude them.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> There is nothing magical about ARTEX. It relies on the same weaknesses attackers have always used, such as exposed secrets, weak logins and unprotected APIs. What it adds is speed: it finds and chains them at machine speed. The best defence is still the basics, done consistently and quickly.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>Cybersecurity and Infrastructure Security Agency (CISA), 30 November 2026: <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener">Defending Against Malicious Use of Agentic Offensive Frameworks</a></li>
+<li>Federal Bureau of Investigation (FBI), Internet Crime Complaint Center, 5 December 2026: <a href="https://www.ic3.gov/PSA/2026/PSA261205" target="_blank" rel="noopener">Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector (I-120526-PSA)</a></li>
+<li>Federal Bureau of Investigation (FBI), 13 November 2026: <a href="https://www.ic3.gov/CSA/2026/261113.pdf" target="_blank" rel="noopener">Threat Overview of ARTEX Autonomous Penetration Testing Framework (FLASH-20261113-001)</a></li>
+<li>Microsoft Threat Intelligence, 25 November 2026: <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener">What defenders need to know about ARTEX, the agentic AI framework threat actors abuse</a></li>
+<li>Microsoft Security Research and Microsoft Threat Intelligence, 21 October 2026: <a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/" target="_blank" rel="noopener">AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise</a></li>
+<li>Microsoft Security Research, Suriyaraj Natarajan, Geoff McDonald, Caroline Royster, 14 December 2026: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/" target="_blank" rel="noopener">Agentic offensive framework used in software supply chain attack affecting hundreds</a></li>
+<li>CrowdStrike Counter Adversary Operations, 29 October 2026: <a href="https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/" target="_blank" rel="noopener">VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign</a></li>
+<li>Unit 42, Palo Alto Networks, 15 December 2026: <a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt" target="_blank" rel="noopener">ARTEX Agentic Offensive Framework (AOF) Use Tied to CL-CRI-1331 (Inception Extortion Brand)</a></li>
+<li>ARTEX project (community continuation of Autumn-27/ARTEX), GitHub, 8 October 2026: <a href="https://github.com/BaaRai/ARTEX" target="_blank" rel="noopener">BaaRai/ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings.</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

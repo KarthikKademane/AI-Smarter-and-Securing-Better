@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HexStrike: 150 attack tools for any AI assistant, and no lock on the door</title>
+<meta name="description" content="What HexStrike is, how it lets an ordinary AI assistant run attack tools, what is and is not known about its use, and what professionals, students and organisations can do about it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="HexStrike: an open-source tool server that gives any AI assistant around 150 attack tools">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>HexStrike: 150 attack tools for any AI assistant, and no lock on the door</h1>
+  <p class="standfirst">About 12 hours. That was all it took, after three serious flaws in a widely used network gateway were disclosed, for criminals on dark-web forums to start discussing HexStrike as a way to scan for and exploit them. Its use in those attacks has not been confirmed. What HexStrike does is hand around 150 security tools to whatever AI assistant its user already has, and its own server will run commands for anyone who can reach it.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>7 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>A framework without a brain</h2>
+<p>Most of the AI attack frameworks in the news come with their own "brain". There is a planner agent that decides what to do, and there are worker agents that carry it out. HexStrike AI works differently. It has no AI model and no planner of its own. What it offers is a very large set of hands for an AI assistant that already exists.</p>
+<p>On 30 November 2026, the US Cybersecurity and Infrastructure Security Agency (CISA) published an alert on defending against the malicious use of <strong>agentic offensive frameworks</strong>, meaning tools in which AI agents plan and carry out attacks. It named five of them, and HexStrike was one.</p>
+
+<h2>What HexStrike is</h2>
+<p>HexStrike AI is an open-source project written in Python. It was first published in July 2025. You only need one term to make sense of it.</p>
+<div class="callout">
+<p><strong>What is MCP?</strong> The Model Context Protocol is an open standard that lets an AI assistant use outside tools, for example to read files, query a database or call a web service. You can think of it as a universal plug. Any assistant that supports MCP can use any tool server that speaks it.</p>
+</div>
+<p>HexStrike is an MCP tool server. Once it is connected to a compatible assistant, such as a desktop chat app or an AI coding tool, that assistant can run around 150 security tools:</p>
+<ul>
+<li><strong>Reconnaissance and scanning</strong>: network scanners such as nmap, web vulnerability scanners and directory guessers.</li>
+<li><strong>Exploitation</strong>: a SQL injection tool, password-guessing tools and a generator that writes exploit scripts for known vulnerabilities.</li>
+<li><strong>Windows network and cloud tools</strong>: assessment tools that it points at cloud accounts and Kubernetes clusters whenever it is given credentials.</li>
+<li><strong>Its own web-testing module</strong> and a headless browser that fills in forms.</li>
+</ul>
+<p>It comes in two parts. A <strong>server</strong> runs the tools through the operating system's command shell. A small <strong>MCP client</strong>, started by the assistant, passes each request to the server over ordinary web requests. So the assistant does the planning and HexStrike does the running.</p>
+<p>The design has a serious problem. By default, the server listens on every network interface of its machine. A setting that is meant to restrict this has no effect, and none of its functions ask for a password. One of those functions runs any shell command it is sent. In practice, <strong>anyone who can reach a running HexStrike server can run commands on that machine</strong>. One assessment of exposed agentic framework servers called it the worst offender among those tested.</p>
+
+<h2>What is known about its use</h2>
+<p>HexStrike's real-world record is thinner than that of some other frameworks, so it helps to be precise about what has been reported and what has not:</p>
+<ul class="facts-list">
+<li><strong>Dark-web discussion.</strong> In September 2025, researchers reported that criminals on dark-web forums were discussing HexStrike for scanning and exploiting three newly disclosed flaws in a widely used network gateway (CVE-2025-7775, CVE-2025-7776 and CVE-2025-8424) within about 12 hours of disclosure. Some were also offering vulnerable systems they had found.</li>
+<li><strong>Not confirmed.</strong> Later reporting noted that HexStrike's actual use in those attacks had not been confirmed.</li>
+<li><strong>Incident response.</strong> A major threat-intelligence team listed HexStrike among the agentic frameworks that threat actors used in its incident response engagements in 2026. It did not name any victims or sectors.</li>
+<li><strong>Government alert.</strong> CISA named it in its November 2026 alert.</li>
+</ul>
+<p>No network addresses linked to HexStrike operations have been published. Copies of the project also exist under other names, and some of them have had their identifying strings changed.</p>
+
+<h2>How an attack unfolds</h2>
+<p>Since HexStrike has no brain of its own, each attack follows whatever the operator and the AI assistant decide. Going by the tools it provides, a typical sequence looks like this:</p>
+<ol class="flow">
+<li><b>Connect</b>The operator plugs HexStrike into an AI assistant and describes a target in plain language.</li>
+<li><b>Scan</b>The assistant runs scanners and crawlers against websites, APIs and exposed services to map them.</li>
+<li><b>Exploit</b>It tests forms, guesses passwords or writes an exploit script for a known flaw.</li>
+<li><b>Gain access</b>If a step succeeds, the operator now has a foothold on a server, an account or a cloud environment.</li>
+</ol>
+<blockquote>Within hours of a vulnerability becoming public, people were already talking about pointing an AI-driven toolkit at it.</blockquote>
+
+<h2>Why this matters to everyone</h2>
+<p>HexStrike shows two trends at the same time. The first is that the gap between a flaw being disclosed and that flaw being attacked keeps getting shorter, because an AI assistant with the right tools can get through the tedious work quickly. The second is that the tools themselves can create new risks. Someone who installs HexStrike out of curiosity, on a work laptop or a home machine, may be opening their own computer to anyone on the same network.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Be careful what you connect to your AI assistant.</strong> An MCP server can run code on your machine. Only install servers you understand, from sources you trust, and check what they expose.</li>
+<li><strong>Never run security tools on a work device without permission.</strong> Even when you are learning, use an isolated lab or virtual machine that is not connected to anything important.</li>
+<li><strong>Keep your own software updated</strong>, especially routers and anything that can be reached from the internet. Known flaws are now discussed and attacked within hours.</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Patch internet-facing systems fast.</strong> Gateways, VPNs and other edge appliances should be patched in hours or days, not weeks.</li>
+<li><strong>Set a policy for AI assistant tools.</strong> Decide which MCP servers staff may connect, and enforce that decision with endpoint controls. An unauthenticated tool server on a staff machine is a vulnerability in its own right.</li>
+<li><strong>Watch behaviour as well as names.</strong> HexStrike runs standard tools, so a renamed copy still scans the way those tools do.</li>
+<li><strong>Protect cloud credentials</strong> with short-lived keys and least privilege, so that one leaked key does not hand over an entire account.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>HexStrike announces itself more openly than most tools. Even so, anyone who edits the code can change every string below, and renamed copies already exist. Treat each one as a lead.</p>
+<ul>
+<li><strong>Named user agents.</strong> Its web-testing module sends <code>HexStrike-HTTP-Framework/1.0 (Advanced Security Testing)</code> and its headless browser sends <code>HexStrike-BrowserAgent/1.0 (Security Testing)</code>. Check web, WAF, proxy, sign-in and cloud audit logs. Authorised testers using HexStrike will match as well.</li>
+<li><strong>A form-testing marker.</strong> The browser types <code>&lt;hexstrikeXSSTest123&gt;</code> into the text fields of forms, so it shows up in request URLs. No real visitor sends it, although renamed copies use a different marker.</li>
+<li><strong>Generated exploit scripts.</strong> According to its published source code, the exploit scripts it writes send the user agent <code>Mozilla/5.0 (Compatible Exploit)</code>. Treat this as medium confidence.</li>
+<li><strong>The server on your own network.</strong> Look for a Python process listening on port <code>8888</code> that answers health checks with <code>HexStrike AI Tools API Server is operational</code>, and for requests to <code>/api/command</code> or <code>/api/tools/</code>. The port by itself means little, because notebook and other development tools use it too. The traffic is plain HTTP, so network sensors can read it without decryption.</li>
+<li><strong>On endpoints.</strong> Watch for a process running <code>hexstrike_server.py</code> that starts shells, <code>hexstrike_mcp.py</code> running under an AI assistant, and a burst of around 100 quick <code>which</code> lookups as the server checks its tools. Renaming the scripts changes the first two signs, but the burst stays.</li>
+<li><strong>Behaviour.</strong> AI-driven scanning tends to come in bursts, with short pauses while the model thinks, and agent tools usually leave out the Referer header that browsers send. Neither sign is specific to HexStrike.</li>
+</ul>
+<p>Keep a list of approved testing sources and exclude them.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> HexStrike does not make an AI any smarter. What it does is let an ordinary AI assistant act, with around 150 tools and no lock on the door. You can defend against it with fast patching, clear rules about which tools may connect to AI assistants, and monitoring that looks at behaviour as well as names.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>Cybersecurity and Infrastructure Security Agency (CISA), 30 November 2026: <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener">Defending Against Malicious Use of Agentic Offensive Frameworks</a></li>
+<li>Check Point, Amit Weigman, 2 September 2025: <a href="https://blog.checkpoint.com/executive-insights/hexstrike-ai-when-llms-meet-zero-day-exploitation/" target="_blank" rel="noopener">Hexstrike-AI: When LLMs Meet Zero-Day Exploitation</a></li>
+<li>Google Threat Intelligence Group and Mandiant, Aurora Blum, David Mainor, Rohit Nambiar, Omar ElAhdan, Matthew McWhirt, Will Silverstone, Bhavesh Dhake, Chris Busse, 31 October 2026: <a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks" target="_blank" rel="noopener">ARTEX and Friends: Enter Agentic Offensive Frameworks</a></li>
+<li>Elastic Security Labs, Mika Ayenson, 13 November 2026: <a href="https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex" target="_blank" rel="noopener">Inside the loop: Five AI attack frameworks that never ask permission</a></li>
+<li>Threat Landscape, Threat Landscape Team, 10 November 2026: <a href="https://threatlandscape.io/blog/ai-enabled-attack-infrastructure-default-exposures-detection-fingerprints" target="_blank" rel="noopener">AI-Enabled Attack Infrastructure: What Nine Agentic Pentest Frameworks Expose by Default</a></li>
+<li>HexStrike AI (official repository), 0x4m4, Accessed 26 December 2026: <a href="https://github.com/0x4m4/hexstrike-ai" target="_blank" rel="noopener">GitHub - 0x4m4/hexstrike-ai</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

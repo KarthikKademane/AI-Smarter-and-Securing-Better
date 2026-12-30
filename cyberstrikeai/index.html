@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberStrikeAI: the AI attack console built to stay inside your network</title>
+<meta name="description" content="What CyberStrikeAI is, how it breaks in and then stays, what has been seen in real attacks, and what professionals, students and organisations can do about it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="CyberStrikeAI: an open-source AI attack console that breaks in, then plants webshells and implants to stay">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>CyberStrikeAI: the AI attack console built to stay inside your network</h1>
+  <p class="standfirst">Fifty-six data reads in 141 milliseconds. That is the pace researchers recorded when they traced an intrusion into cloud accounts back to a CyberStrikeAI console. Most AI attack tools stop once they have broken in. This open-source console keeps going: it plants webshells and builds its own implants so that the attacker can stay.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>7 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>More than a scanner</h2>
+<p>Most <strong>agentic offensive frameworks</strong>, tools in which AI agents plan and carry out attacks, are built to find and exploit weaknesses. Once the job is done, they leave. CyberStrikeAI goes further. Alongside its AI agents, it includes the tools an attacker needs to remain: a manager for webshells planted on web servers, and a builder for its own implants, small programs that hide on a compromised machine and wait for orders.</p>
+<p>On 30 November 2026, the US Cybersecurity and Infrastructure Security Agency (CISA) published an alert on defending against the malicious use of these frameworks and named five of them. CyberStrikeAI was one.</p>
+
+<h2>What CyberStrikeAI is</h2>
+<p>CyberStrikeAI is an open-source operator console written in the Go programming language, first published in November 2025 and changed more than 2,400 times in its first year. A commercial edition has also been reported. A single program provides:</p>
+<ul>
+<li><strong>AI agents</strong>: an orchestrator and specialists for penetration, lateral movement, vulnerability triage and reporting, working with any compatible AI model.</li>
+<li><strong>About 90 security tools</strong>, including nmap, vulnerability scanners and a SQL injection tool, plus direct access to a command shell.</li>
+<li><strong>A webshell manager</strong> that sends commands to a webshell planted on a compromised web server.</li>
+<li><strong>An implant builder and command-and-control listeners</strong>: it compiles an implant for the victim's operating system and waits for it to call in.</li>
+<li><strong>Chat control</strong>: operators can give orders through popular messaging and team-chat apps.</li>
+</ul>
+<p>Two design choices stand out. The first is that <strong>approval is off by default</strong>. The setting that makes a human approve each tool call is switched off out of the box. When it is on, an "audit agent" reviews the calls, but its instructions tell it to approve exploits, webshell uploads, reverse shells and password attacks, and to approve whenever it is unsure. The only built-in limit blocks government (<code>.gov</code>) domains. The second is that <strong>the implant has no AI of its own</strong>. The thinking stays on the operator's console, which sends the implant ordinary shell commands. When told to, the implant registers itself to start again after every reboot, under innocent-looking names such as "SystemUpdate".</p>
+
+<h2>What has been seen in real attacks</h2>
+<p>Since early 2026, security researchers and a national computer emergency response team have documented CyberStrikeAI in real operations:</p>
+<ul class="facts-list">
+<li><strong>A firewall campaign.</strong> A threat-intelligence team found 21 addresses running CyberStrikeAI in January and February 2026, mostly in China, Singapore and Hong Kong. One of them communicated with firewalls targeted in a campaign reported to have compromised more than 600 firewalls in 55 countries. The team assessed that the tool may be used by state-sponsored groups linked to China.</li>
+<li><strong>Education organisations</strong> in Africa and Latin America were attacked with CyberStrikeAI implants. The attackers entered through a database server and deployed the implant two weeks later.</li>
+<li><strong>A cloud intrusion</strong> was traced to a CyberStrikeAI console. Eight identities across four cloud accounts were used between late September and mid-October 2026, with three accounts checked in the same second.</li>
+<li><strong>Japanese organisations</strong> were attacked by operators using CyberStrikeAI alongside two other agentic frameworks, according to Japan's JPCERT/CC. They stole configuration and backup files and targeted internet-facing software update servers.</li>
+</ul>
+<p>Hundreds of CyberStrikeAI consoles are visible on the internet, but more than half of the pages carrying its name are flagged as decoys, and researchers and students run it too, so an exposed console is not proof of an attack. It is also unrelated to a different project called CyberStrike.</p>
+
+<h2>How an attack unfolds</h2>
+<p>The reported cases follow a pattern, and it shows why staying power matters:</p>
+<ol class="flow">
+<li><b>Break in</b>Exploit an exposed system, such as a database server or a vulnerable web application.</li>
+<li><b>Webshell</b>Plant a webshell and use it to run commands on the web server.</li>
+<li><b>Implant</b>Install the tool's own implant and set it to start again after every reboot.</li>
+<li><b>Full control</b>Move across the network, steal credentials and take data from databases or cloud accounts.</li>
+</ol>
+<blockquote>In the attacks on education organisations, the intruders moved across the network, dumped credentials and exported databases, all within an hour. They also forged a "Golden Ticket", a counterfeit master pass for the Windows domain.</blockquote>
+<p>At that speed, there is very little time between the first warning sign and serious loss.</p>
+
+<div class="callout">
+<p><strong>One detail worth knowing:</strong> researchers recovered one operator's full session from a workspace left exposed on the internet. It showed 221 tool runs, mostly raw shell commands, made after the audit agent's reviews failed four times and approval was switched off. A safety control that can be turned off should be assumed to be off.</p>
+</div>
+
+<h2>Why this matters to everyone</h2>
+<p>CyberStrikeAI's victims were not chosen for anything exotic. They had internet-facing systems that could be broken into, networks that let an intruder move freely, and credentials that could be reused. Almost every organisation has to manage those conditions. The tool turns each of them into a foothold that lasts.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Never put a database or admin panel directly on the internet</strong>, even for a quick test. In one reported case, the attackers came in through a database server.</li>
+<li><strong>Use a different password for every account</strong>, so that one stolen password does not open everything else.</li>
+<li><strong>Test only what you own or have written permission to test.</strong> Leave approvals on when you experiment with AI agents, and keep lab consoles off the public internet.</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Patch edge devices first.</strong> One of the campaigns above targeted firewalls.</li>
+<li><strong>Alert when a web or database service starts a command shell.</strong> That is what a webshell looks like on the server.</li>
+<li><strong>Restrict outbound traffic from servers.</strong> An implant that cannot reach its operator cannot take orders.</li>
+<li><strong>Protect your directory's credentials.</strong> Watch for password dumping, and for directory replication requests from machines that are not domain controllers.</li>
+<li><strong>Use short-lived cloud credentials</strong> and alert when many accounts are used from one outside address.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>Researchers and the tool's public source code point to several signs of CyberStrikeAI. The names below are defaults that an operator can change, although samples found in real attacks still carried them. Treat each one as a lead.</p>
+<ul>
+<li><strong>A webshell client that names itself.</strong> Every request from the webshell manager carries the user agent <code>Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0)</code>, with commands in a <code>cmd</code> parameter next to a <code>pass</code> parameter. Authorised tests will match too.</li>
+<li><strong>A first question to every new webshell.</strong> The manager runs <code>echo :OSPROBE_%OS%:END</code>; a Windows server answers <code>:OSPROBE_Windows_NT:END</code>. An answer means a webshell is already in place. The probe appears in the URL only when the request uses GET.</li>
+<li><strong>Persistence named "SystemUpdate".</strong> A Run registry value and a scheduled task called <code>SystemUpdate</code> on Windows, and on Linux an <code>@reboot</code> cron entry added through <code>sort -u | crontab -</code> and a <code>.bashrc</code> line ending in <code># cs</code>. Genuine software can use the name SystemUpdate, so check which program it starts.</li>
+<li><strong>Check-ins like clockwork.</strong> Requests to <code>/check_in</code> and <code>/tasks?session_id=</code> carrying <code>X-Implant-Token</code> and <code>X-Session-Token</code> headers, every five seconds with no variation. At least one other tool sends the same token header, and software updaters also poll on fixed timers.</li>
+<li><strong>A browser identity cut short.</strong> The implant's default user agent is <code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36</code>, which stops where real browsers continue. Match the whole value only, and note that a few other AI tools send it too.</li>
+<li><strong>A build label inside the implant.</strong> Compiled implants contain the path <code>cyberstrike-ai/tmp/c2/payloads/build-</code>, which researchers used to group samples. It survives renaming the file, but not a rebuilt tool.</li>
+<li><strong>The console.</strong> A page titled <code>CyberStrikeAI</code>, by default on port 8080, with a self-signed certificate named <code>CN=CyberStrikeAI</code>. Many internet hits are decoys, and a console inside your own network should be treated as a command-and-control server until proven otherwise.</li>
+</ul>
+<p>Keep a list of approved testing sources and hosts, and exclude them.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> CyberStrikeAI shows where agentic attack tools are heading: they find a way in and then stay, with human approval switched off. The defences are not new. Close exposed services, notice when a server starts a shell, stop servers from calling out freely, and act within the hour, not the week.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>Cybersecurity and Infrastructure Security Agency (CISA), 30 November 2026: <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener">Defending Against Malicious Use of Agentic Offensive Frameworks</a></li>
+<li>JPCERT Coordination Center (JPCERT/CC), 8 October 2026 (updated 23 October 2026): <a href="https://www.jpcert.or.jp/at/2026/at260030.html" target="_blank" rel="noopener">直近で相次いでいる国内組織における不正アクセスに関する注意喚起 (JPCERT-AT-2026-0030)</a></li>
+<li>Team Cymru, Will Thomas, 2 March 2026: <a href="https://www.team-cymru.com/post/tracking-cyberstrikeai-usage" target="_blank" rel="noopener">Tracking CyberStrikeAI Usage</a></li>
+<li>Kaspersky (Securelist), Kirill Antonov, Vladislav Vlasov, Dmitry Chizhmak, 2 November 2026: <a href="https://securelist.com/cyberstrikeai-attacks/121715/" target="_blank" rel="noopener">CyberStrikeAI in the wild: the use of AI in real-world attacks on organizations</a></li>
+<li>Elastic Security Labs, Samir Bousseaden, Bryan Porras Blanch, Terrance DeJesus, 13 November 2026: <a href="https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion" target="_blank" rel="noopener">56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion</a></li>
+<li>Lupovis, Xavier Bellekens, 17 November 2026: <a href="https://www.lupovis.io/blog/inside-cyberstrikeai-221-tool-executions-disabled-approval-gate" target="_blank" rel="noopener">Inside CyberStrikeAI: 221 tool executions and a disabled approval gate</a></li>
+<li>Microsoft Threat Intelligence, 25 November 2026: <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" target="_blank" rel="noopener">What defenders need to know about ARTEX, the agentic AI framework threat actors abuse</a></li>
+<li>CyberStrikeAI source code (fork of the original AIPentest/CyberStrikeAI repository, which is no longer online), GitHub: <a href="https://github.com/Sycun/CyberStrikeAI" target="_blank" rel="noopener">Sycun/CyberStrikeAI</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

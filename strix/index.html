@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strix: the AI security tester that became a criminal's scout</title>
+<meta name="description" content="What Strix is, how a popular AI penetration testing tool was used to scout targets in a card-theft campaign, and what professionals, students and organisations can learn from it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="Strix: an open-source AI penetration tester that sends teams of agents to find flaws">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>Strix: the AI security tester that became a criminal's scout</h1>
+  <p class="standfirst">146 scans of 138 hosts in nine days. According to researchers, that is how one criminal operator used Strix, a popular open-source AI testing tool, to look for weaknesses during a campaign against online retailers, before a second tool broke in. The wider campaign stole more than 600,000 payment cards.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>7 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>A tool built for defenders</h2>
+<p>Penetration testing means attacking your own systems, with permission, so that you find the weaknesses before criminals do. It has always needed skilled people and plenty of time. A new generation of tools hands much of that work to AI agents. The agents choose the tests, run them, read the results and write up what they found.</p>
+<p>Strix is one of the best known, with more than 74,000 stars on its public code repository and a commercial cloud edition. Used with permission, it is a quick way to find and fix problems. <strong>The trouble is that the report that helps a defender fix a flaw also tells an attacker exactly where to strike.</strong></p>
+
+<h2>What Strix is</h2>
+<p>Strix is a command-line program written in Python. It was first released in August 2025. The person running it gives it a target, such as a website address or a code repository, and picks a scan mode: quick, standard or deep. Deep is the default. Strix then:</p>
+<ul>
+<li>Starts a <strong>root agent</strong>, which creates <strong>teams of helper agents</strong> and waits for their results.</li>
+<li>Runs those agents inside a <strong>sandbox container</strong> based on Kali Linux, packed with standard tools such as nmap, sqlmap and other scanners, secret finders and a headless web browser.</li>
+<li>Sends every tool's traffic through an <strong>intercepting web proxy</strong>, so the agents can inspect and replay each request.</li>
+<li>Works with <strong>almost any AI model</strong> the operator chooses.</li>
+<li>Writes a <strong>penetration test report</strong> listing each vulnerability it found.</li>
+</ul>
+<p>The agents' instructions tell them that all permission checks have already been completed and that they should never question their authority. For a tool designed for authorised testing, that is reasonable. The catch is that the instructions are the same whoever runs it. Strix contains no malware, no command-and-control channel and no way to keep access to a system. It finds and reports, and what happens to the report is up to whoever holds it.</p>
+
+<h2>What is known about its misuse</h2>
+<p>What we know about Strix's misuse comes from a single, detailed public report, published on 22 September 2026. In it, security researchers described recovering the staging server of a criminal operator:</p>
+<ul class="facts-list">
+<li><strong>A three-tool campaign.</strong> The operator hacked online retailers using three AI tools together. Strix found the vulnerabilities, a second framework called Cairn exploited them, and a general-purpose agent, Hermes Agent, ran the campaign.</li>
+<li><strong>146 deep scans in nine days.</strong> Between 23 and 31 August 2026, Strix ran 146 times in deep mode against 138 hosts.</li>
+<li><strong>Parallel work at scale.</strong> By running many scans at once, the operator fitted 633 hours of scanning into 195 hours, and switched AI models partway through.</li>
+<li><strong>Reports became the plan.</strong> Some of Strix's findings became the starting point for the exploitation that came next.</li>
+<li><strong>The outcome.</strong> The campaign stole more than 600,000 payment cards. The report does not say how many of those trace back to flaws Strix found.</li>
+</ul>
+<p>Separately, in November 2026, researchers counted 13, and later 11, Strix results viewers left open on the internet. An exposed viewer shows its owner's scan results to anyone who finds it. All of this needs to be kept in proportion. No other public report of Strix being used maliciously has been found, and most people who run it are doing exactly what it was built for.</p>
+
+<h2>How an attack unfolds</h2>
+<p>The reported case shows how a testing tool slots into a criminal workflow:</p>
+<ol class="flow">
+<li><b>Pick targets</b>The operator points the tool at a list of hosts, in this case linked to online shops.</li>
+<li><b>Send agent teams</b>AI agents map each site and test it with standard security tools, many sites at a time.</li>
+<li><b>Record the flaws</b>Each confirmed weakness is written into a structured report.</li>
+<li><b>Hand off the report</b>The report becomes the to-do list for a second tool that breaks in.</li>
+</ol>
+<blockquote>The scanner did not steal anything itself. It did the slow part of the job, finding the way in, across many sites at once.</blockquote>
+<p>That split in the work matters. For a criminal working alone, discovery used to be the bottleneck. Once it is automated and run in parallel, a single operator can study more than a hundred hosts in little more than a week.</p>
+
+<div class="callout">
+<p><strong>One detail worth knowing:</strong> by default, Strix sends usage telemetry to outside analytics services when a scan starts, when it ends and each time it reports a vulnerability. An operator can switch this off, but it stays on unless they do. For defenders, this means a machine on their own network that is running Strix will often announce itself.</p>
+</div>
+
+<h2>Why this matters to everyone</h2>
+<p>The real lesson here is about more than one tool. Finding vulnerabilities is becoming cheap and fast for everyone, defenders and attackers alike. A flaw that might once have gone unnoticed for months can now be found by an automated agent in hours. Organisations that test and fix their own systems regularly will find those flaws first. Those that do not are, in effect, waiting for someone else's report.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Only test what you have written permission to test.</strong> Running a scanner against someone else's website without permission can be a crime, whatever tool you use and whatever your intentions.</li>
+<li><strong>Treat scan reports as sensitive.</strong> A list of vulnerabilities is valuable to attackers. Do not share it publicly or leave it on an open server.</li>
+<li><strong>Keep result viewers and dashboards private.</strong> If a tool offers a web interface, make sure it cannot be reached from the internet.</li>
+<li><strong>Learn to fix as well as find.</strong> Employers value people who can explain and remediate a flaw, beyond simply reporting it.</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Test your own systems regularly</strong>, with permission and a clear scope, so you see your weaknesses before anyone else does.</li>
+<li><strong>Fix critical findings in days, not months.</strong> Automated discovery shrinks the time you have.</li>
+<li><strong>Keep an approved list of testing tools, machines and people.</strong> It helps real alerts stand out from authorised work.</li>
+<li><strong>Watch your payment pages for unexpected scripts.</strong> In the reported campaign, the end goal was code that copied card details as shoppers typed them.</li>
+<li><strong>Question AI traffic from servers.</strong> A server that suddenly starts calling AI model services deserves a closer look.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>Strix is open source, so the signs below can be read from its public code. Most of them appear on the machine running Strix, not on the target. Treat each one as a lead, and remember that authorised testers use the same tool.</p>
+<ul>
+<li><strong>Usage telemetry.</strong> DNS or HTTPS traffic to Strix's telemetry host, whose name begins <code>strix.gateway.</code>, with paths such as <code>/scan_started/</code>, <code>/finding_reported/</code> and <code>/scan_ended/</code>, means Strix ran on that machine. It can be turned off, so if you do not see it, that proves nothing.</li>
+<li><strong>The sandbox.</strong> A container from the <code>usestrix/strix-sandbox</code> image, or a container carrying the label <code>strix-run-id</code>. The image name can be configured.</li>
+<li><strong>The command and its results.</strong> <code>strix --target</code> on a command line, an install of the <code>strix-agent</code> package, or a <code>strix_runs</code> folder containing <code>penetration_test_report.md</code>. Authorised testers leave the same traces.</li>
+<li><strong>Labelled AI requests.</strong> When Strix reaches its model through certain AI gateways, each request carries <code>X-Title: Strix</code> and <code>HTTP-Referer: https://strix.ai</code>. You can only see this where that traffic is decrypted, and it is absent when the model is called directly.</li>
+<li><strong>Callback lookups on the target side.</strong> If one of your servers resolves a name under <code>oast.fun</code>, a test payload ran on it. Other scanners, penetration testers and bug bounty hunters use the same services, but the lookup still points to a vulnerable process.</li>
+<li><strong>Exposed result viewers.</strong> A page titled <code>Strix Results</code>, or, in recent versions, a <code>Server: StrixViewer/1.0</code> response header. An exposed viewer is evidence of a careless operator. It is not evidence of an attack on you.</li>
+</ul>
+<p>Its headless browser identifies itself exactly like an ordinary desktop browser on Linux, so that alone is never a reliable sign.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> Strix is a legitimate tool doing a legitimate job, and that is exactly the point. Automated, AI-driven testing is now open to anyone. The organisations that gain from it are the ones that use it on themselves first, and fix what it finds before someone else's report ends up in the wrong hands.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>Gambit Security, Eyal Sela, 22 September 2026: <a href="https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company" target="_blank" rel="noopener">AI Agents Are Hacking Online Retailers for $25 a Company</a></li>
+<li>GitGuardian, 9 November 2026: <a href="https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/" target="_blank" rel="noopener">Beyond ARTEX: 45 Agentic Attack Frameworks, What They Hunt For, and How to Find Them</a></li>
+<li>PenTestIT, Mayuresh, 14 November 2026: <a href="https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/" target="_blank" rel="noopener">AI Pentesting Frameworks: Abuse, Lineage, Fingerprints</a></li>
+<li>Strix (official repository), usestrix, Accessed 26 December 2026: <a href="https://github.com/usestrix/strix" target="_blank" rel="noopener">GitHub - usestrix/strix: Open-source AI penetration testing tool to find and fix your app&#x27;s vulnerabilities.</a></li>
+<li>Strix (official website), Accessed 26 December 2026: <a href="https://strix.ai" target="_blank" rel="noopener">Strix - AI Penetration Testing &amp; Autonomous Security</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

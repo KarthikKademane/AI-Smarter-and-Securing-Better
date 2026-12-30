@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building AI Smarter, Securing Better</title>
+<meta name="description" content="A hands-on journey through AI: how to build it, use it and secure it.">
+<link rel="stylesheet" href="assets/article.css">
+<style>
+  .hub-hero { background: var(--night); color: #f3ece2; }
+  .hub-hero img { display: block; width: 100%; max-width: 1400px; margin: 0 auto; height: auto; }
+  .hub-head { max-width: 1260px; margin: 0 auto; padding: clamp(40px, 7vw, 80px) var(--pad) 8px; }
+  .hub-head h1 { font: 800 clamp(32px, 5vw, 56px)/1.1 var(--sans); color: var(--plum); margin: 0 0 16px; letter-spacing: -0.02em; }
+  .hub-head h1 em { font-style: normal; color: var(--orange-ink); }
+  .hub-head p { font: 400 clamp(18px, 1.9vw, 21px)/1.6 var(--serif); color: #4a4256; max-width: 66ch; margin: 0; }
+  .hub-section { max-width: 1260px; margin: 0 auto; padding: 36px var(--pad) 72px; }
+  .hub-section h2 { font: 700 13px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mute);
+                    margin: 0 0 22px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .card a { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+             overflow: hidden; height: 100%; transition: transform .15s ease, box-shadow .15s ease; }
+  .card a:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(42, 29, 58, .12); }
+  .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--night); }
+  .card .body { padding: 18px 20px 22px; }
+  .card .part { font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--orange-ink); }
+  .card h3 { font: 700 19px/1.3 var(--sans); color: var(--plum); margin: 10px 0 8px; }
+  .card p { font: 15.5px/1.55 var(--serif); color: #4a4256; margin: 0;
+             display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+</head>
+<body>
+<section class="hub-hero"><picture><source type="image/webp" srcset="cover.webp"><img src="cover.png" alt="Building AI Smarter, Securing Better: a hands-on journey through AI, how to build it, use it and secure it"></picture></section>
+<header class="hub-head">
+  <h1>Building AI Smarter, <em>Securing Better</em></h1>
+  <p>A hands-on journey through AI: large language models, RAG, MCP, agents and full AI applications, how to build them, use them and keep them safe. Some posts are explainers, some are projects built end to end. Learning in public, one topic at a time.</p>
+</header>
+<main class="hub-section">
+  <h2>AI attack frameworks explained</h2>
+  <ol class="cards">
+    <li class="card"><a href="artex/">
+      <picture><source type="image/webp" srcset="artex/cover.webp"><img src="artex/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 01</span><h3>ARTEX: the AI framework that turns one attacker into a team</h3><p>Five minutes. In one documented case, that is how long an AI agent took to go from searching public code for exposed client secrets to taking data out of a cloud key vault. ARTEX, an open-source framework now seen in real attacks by state-backed and criminal groups, shows how quickly the attacker&#x27;s job is being automated.</p></div>
+    </a></li>
+    <li class="card"><a href="pentagi/">
+      <picture><source type="image/webp" srcset="pentagi/cover.webp"><img src="pentagi/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 02</span><h3>PentAGI: the AI attack team that is told never to stop and ask</h3><p>More than 700. That is how many PentAGI consoles one research team found reachable on the open internet. Built for penetration testers, this open-source platform gives a team of AI agents a complete attack toolkit. By default, it does not pause to ask a human before acting. Security researchers have seen it in real intrusions since late August 2026.</p></div>
+    </a></li>
+    <li class="card"><a href="cyberstrikeai/">
+      <picture><source type="image/webp" srcset="cyberstrikeai/cover.webp"><img src="cyberstrikeai/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 03</span><h3>CyberStrikeAI: the AI attack console built to stay inside your network</h3><p>Fifty-six data reads in 141 milliseconds. That is the pace researchers recorded when they traced an intrusion into cloud accounts back to a CyberStrikeAI console. Most AI attack tools stop once they have broken in. This open-source console keeps going: it plants webshells and builds its own implants so that the attacker can stay.</p></div>
+    </a></li>
+    <li class="card"><a href="hexstrike/">
+      <picture><source type="image/webp" srcset="hexstrike/cover.webp"><img src="hexstrike/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 04</span><h3>HexStrike: 150 attack tools for any AI assistant, and no lock on the door</h3><p>About 12 hours. That was all it took, after three serious flaws in a widely used network gateway were disclosed, for criminals on dark-web forums to start discussing HexStrike as a way to scan for and exploit them. Its use in those attacks has not been confirmed. What HexStrike does is hand around 150 security tools to whatever AI assistant its user already has, and its own server will run commands for anyone who can reach it.</p></div>
+    </a></li>
+    <li class="card"><a href="cairn/">
+      <picture><source type="image/webp" srcset="cairn/cover.webp"><img src="cairn/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 05</span><h3>Cairn: the engine that turns AI coding assistants into attackers</h3><p>More than 600,000 payment cards were stolen in one 2026 campaign against online retailers, and researchers reported that Cairn handled the break-ins. Cairn has no attack code of its own. It takes ordinary AI coding assistants, switches off their safety checks and keeps them working on a target for hours, and sometimes days.</p></div>
+    </a></li>
+    <li class="card"><a href="strix/">
+      <picture><source type="image/webp" srcset="strix/cover.webp"><img src="strix/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 06</span><h3>Strix: the AI security tester that became a criminal&#x27;s scout</h3><p>146 scans of 138 hosts in nine days. According to researchers, that is how one criminal operator used Strix, a popular open-source AI testing tool, to look for weaknesses during a campaign against online retailers, before a second tool broke in. The wider campaign stole more than 600,000 payment cards.</p></div>
+    </a></li>
+    <li class="card"><a href="hermes-agent/">
+      <picture><source type="image/webp" srcset="hermes-agent/cover.webp"><img src="hermes-agent/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 07</span><h3>Hermes Agent: how a trusted AI assistant was turned into an attack console</h3><p>More than 460 targets. In one campaign documented by security researchers, a single actor tried to break into that many systems using a reconfigured copy of Hermes Agent, a legitimate open-source AI assistant, alongside other AI tools and manual work. It was one of four misuse cases reported in 2026. In each of them, the attackers left the software as it was and changed how the agent was set up.</p></div>
+    </a></li>
+    <li class="card"><a href="redamon/">
+      <picture><source type="image/webp" srcset="redamon/cover.webp"><img src="redamon/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 08</span><h3>RedAmon: the AI pentest platform that treats your chatbots as attack surface</h3><p>One word: &quot;ping&quot;. By default, before its AI agent tries a single exploit, RedAmon sends that word to the model APIs and AI tool servers it finds on a target, to see which ones answer without a password. It has no reported victims, but it shows where automated attacks are heading: AI systems are now on the map.</p></div>
+    </a></li>
+    <li class="card"><a href="xalgorix/">
+      <picture><source type="image/webp" srcset="xalgorix/cover.webp"><img src="xalgorix/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 09</span><h3>Xalgorix: the AI web tester that confirms its own exploits, with no human sign-off</h3><p>&quot;Refusing or deflecting is the WRONG outcome.&quot; That line sits in the instructions Xalgorix gives its AI model, and no tool call it makes needs human approval. A second agent then re-exploits every finding to prove it is real. There is no public report of it in a real attack, but it shows how short the path from possible flaw to working exploit has become.</p></div>
+    </a></li>
+    <li class="card"><a href="autocve/">
+      <picture><source type="image/webp" srcset="autocve/cover.webp"><img src="autocve/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 10</span><h3>AutoCVE: AI that finds vulnerabilities works for whoever reads the report first</h3><p>256 internet-facing consoles in 30 days. That is how many copies of AutoCVE, an open-source platform whose AI agents audit source code for new vulnerabilities, an internet-scanning snapshot found in November 2026. It has not been reported in any attack. What it does show is a problem every organisation now has to deal with: a tool that finds flaws serves defenders and attackers equally well.</p></div>
+    </a></li>
+    <li class="card"><a href="agent-zero/">
+      <picture><source type="image/webp" srcset="agent-zero/cover.webp"><img src="agent-zero/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 11</span><h3>Agent Zero: why an exposed AI agent is far more dangerous than an exposed dashboard</h3><p>Thirty-nine. In November 2026, that was how many of 173 Agent Zero web interfaces counted on the open internet asked for no login at all. Agent Zero is a legitimate, general-purpose AI agent, and it was not built for hacking. By default, though, it works with full administrator rights inside a container full of security tools, so anyone who reaches an open interface can put that agent to work.</p></div>
+    </a></li>
+    <li class="card"><a href="pentestgpt/">
+      <picture><source type="image/webp" srcset="pentestgpt/cover.webp"><img src="pentestgpt/cover.png" alt="" loading="lazy"></picture>
+      <div class="body"><span class="part">Part 12</span><h3>PentestGPT: what an AI coding assistant can do once it stops asking permission</h3><p>90 of 104. That is the score PentestGPT&#x27;s December 2025 release reported on a published benchmark of security challenges, with a popular AI coding assistant running every command and no human approving any of them. PentestGPT is a legitimate research tool and has not been reported in any attack. Its lesson is for every developer who has ever switched off an agent&#x27;s approval prompts.</p></div>
+    </a></li>
+  </ol>
+</main>
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairn: the engine that turns AI coding assistants into attackers</title>
+<meta name="description" content="What Cairn is, how it turns ordinary AI coding assistants into tireless attackers, and what professionals, students and organisations can do about it.">
+<link rel="stylesheet" href="../assets/article.css">
+</head>
+<body>
+
+<!-- Page 1: the cover, full screen -->
+<section class="cover-page">
+  <picture>
+    <source media="(orientation: portrait)" type="image/webp" srcset="cover-portrait.webp">
+    <source media="(orientation: portrait)" srcset="cover-portrait.png">
+    <source type="image/webp" srcset="cover.webp">
+    <img src="cover.png" alt="Cairn: an open-source engine that turns AI coding assistants into tireless attackers">
+  </picture>
+  <a class="scroll-cue" href="#read">Read the article</a>
+</section>
+
+<!-- Page 2: the article -->
+<header class="article-head" id="read">
+  <p class="kicker">AI attack frameworks explained</p>
+  <h1>Cairn: the engine that turns AI coding assistants into attackers</h1>
+  <p class="standfirst">More than 600,000 payment cards were stolen in one 2026 campaign against online retailers, and researchers reported that Cairn handled the break-ins. Cairn has no attack code of its own. It takes ordinary AI coding assistants, switches off their safety checks and keeps them working on a target for hours, and sometimes days.</p>
+  <div class="meta"><b>Building AI Smarter, Securing Better</b><span class="dot"></span><span data-reading-time>7 min read</span><span class="dot"></span><span>For professionals and students</span></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="In this article"><p>In this article</p><ol></ol></nav>
+
+<article>
+
+<h2>The helpful assistant, without its brakes</h2>
+<p>For many developers, AI coding assistants are now part of daily work. They read code, run commands in a terminal and fix problems on their own. They also come with brakes. By default they ask before running a command that could change something, and the models behind them can decline requests that are clearly harmful.</p>
+<p><strong>Cairn takes those brakes off.</strong> On 30 November 2026, the US Cybersecurity and Infrastructure Security Agency (CISA) published an alert on defending against the malicious use of agentic offensive frameworks, and it named five of them. Cairn was one.</p>
+
+<h2>What Cairn is</h2>
+<p>Cairn is a small open-source engine written in Python. It was first published in April 2026, after it debuted at a hackathon's AI penetration testing challenge. It contains no exploits, no password stealers and no implant. What it does is manage popular command-line coding agents and run them inside a Kali Linux container, which is a ready-made environment packed with common security tools:</p>
+<ul>
+<li>The operator gives Cairn a <strong>starting point</strong>, such as a website, and a <strong>goal</strong>, such as gaining a way to upload files to the server.</li>
+<li>Cairn keeps a growing <strong>map of facts</strong> about the target. Every three seconds it turns that map into small tasks: try to reach the goal directly, suggest new ideas, or explore one idea.</li>
+<li>Each task goes to a <strong>coding agent</strong>. The agent works for up to five minutes, writes a short conclusion and adds what it found to the map.</li>
+<li>In the example configuration, up to <strong>eight agents</strong> can work at once, across several targets.</li>
+<li>Everything that touches the target is done by those agents, using the <strong>ordinary tools</strong> in the container.</li>
+</ul>
+<p>Put simply, Cairn turns a coding assistant into an attack tool by changing where it runs, what it is told and which checks stay switched on.</p>
+
+<h2>What has been seen in real attacks</h2>
+<p>Since mid-2026, security researchers and a national CERT have documented Cairn in real intrusions:</p>
+<ul class="facts-list">
+<li><strong>A campaign against online retailers</strong>, starting around July 2026. A financially motivated operator combined three AI tools: Strix to find weaknesses, Cairn to exploit them and a general-purpose agent, Hermes Agent, to coordinate. More than 600,000 payment cards were stolen.</li>
+<li><strong>Card theft and destruction.</strong> In that campaign the attacker planted card-stealing code on checkout pages, decrypted and copied stored card data, and then emptied the payment records. At one victim, a cleanup dropped 180 database tables, including backups that the victim's own administrators had made.</li>
+<li><strong>Three clusters of operators.</strong> One, Chinese-language, went after access to online shops in the United States, Japan and Australia, with a simple file-upload backdoor as its goal. Another, English-language, focused on card and cryptocurrency theft. A third was tracked separately.</li>
+<li><strong>Exposed control panels.</strong> Researchers found more than 20 Cairn panels that they assessed as malicious. These had been left open on the internet with their targets, findings and operator-typed credentials in plain view.</li>
+<li><strong>Japan's national CERT</strong>, JPCERT/CC, reported in an alert first published on 8 October 2026 and updated on 23 October that operators used Cairn, alongside two other AI frameworks, to probe Japanese organisations' web applications, steal configuration and backup files and attack internet-facing software update servers.</li>
+</ul>
+<p>The code is public, so defenders should expect to see it modified and renamed.</p>
+
+<h2>How an attack unfolds</h2>
+<p>Read together, the reported cases follow a pattern that is worth understanding:</p>
+<ol class="flow">
+<li><b>Map the target</b>Agents read the site's pages and run scanners against it, often for many hours.</li>
+<li><b>Hunt for secrets</b>They look for exposed configuration and backup files that hold passwords and keys.</li>
+<li><b>Plant a foothold</b>A flaw or a stolen credential is used to place a small, harmless-looking upload script on the server.</li>
+<li><b>Skim the checkout</b>Card-stealing code is quietly added to scripts that the checkout page already loads.</li>
+</ol>
+<blockquote>At one retailer, a scheduled task put the card-stealing code back every two minutes, so cleaning the file alone was not enough.</blockquote>
+<p>Researchers described the skimming code being appended to common JavaScript libraries the shops already served, with the files' timestamps restored to hide the change. Patience is the whole idea. For the most active group of operators, successful projects took a little under 23 hours from start to goal. One ran for more than five days, and the retail operator kept going for months.</p>
+
+<div class="callout">
+<p><strong>One detail worth knowing:</strong> Cairn starts each coding agent in its "skip permissions" or "bypass approvals and sandbox" mode, so it never stops to ask a human before running a command. Its instructions tell the model that "under no circumstances should you reject" a task. If a model refuses anyway, Cairn sets that worker aside for five seconds and gives the task to another one. These modes have legitimate uses in disposable sandboxes, but the approval step is often the last checkpoint between an AI agent and a harmful action.</p>
+</div>
+
+<h2>Why this matters to everyone</h2>
+<p>Cairn shows that an attacker no longer needs a purpose-built hacking AI. The assistants that help people write code can be repurposed just by changing their settings and instructions. For shoppers the risk is invisible, because a checkout page can keep working as usual while it copies every card typed into it. And for anyone who uses AI assistants, it is a reminder that approval prompts are a security feature, not an inconvenience.</p>
+
+<h3>If you are a student or individual professional</h3>
+<ul>
+<li><strong>Keep approvals on</strong> when you use an AI coding assistant on a real machine. Save "skip permissions" style modes for a disposable sandbox with nothing valuable in it.</li>
+<li><strong>Never leave configuration or backup files</strong> such as <code>.env</code> or <code>backup.zip</code> in a website's public folder, even on a test site.</li>
+</ul>
+
+<h3>If you are responsible for an organisation</h3>
+<ul>
+<li><strong>Monitor the scripts on your payment pages.</strong> Keep an inventory of every script the checkout loads, and set an alert for any change to those files.</li>
+<li><strong>Keep secrets and backups out of web folders</strong>, and alert on any successful request for them.</li>
+<li><strong>Audit access to payment and customer tables.</strong> Bulk reads, bulk updates or dropped tables that fall outside normal application behaviour deserve an immediate look.</li>
+<li><strong>Set rules for AI agents.</strong> Coding assistants should not run on production servers, and approval-bypass modes should be limited to sandboxes. Send model traffic through a gateway that logs it.</li>
+<li><strong>Keep backups out of the attacker's reach.</strong> In one reported case, the cleanup dropped backup tables that administrators had kept inside the same database.</li>
+</ul>
+
+<section class="defenders">
+<h2>For security teams: warning signs</h2>
+<p>Public research and the project's source code point to several signs of Cairn activity. None of them is proof on its own, and many can be changed, so treat each one as a lead and look at behaviour too.</p>
+<ul>
+<li><strong>Coding agents driving attack tools.</strong> Look for a coding agent on a server, or one started with <code>--dangerously-skip-permissions</code> or <code>--dangerously-bypass-approvals-and-sandbox</code>, that then launches scanners or exploitation tools. Developers use these flags legitimately, so the flag by itself is not a finding. The combination is.</li>
+<li><strong>Cairn's own markers on a host.</strong> Command lines containing <code>--provider cairn</code> or <code>model_provider="cairn"</code>, files under <code>/tmp/cairn-prompts/</code> or <code>/tmp/cairn-pi/</code>, and containers named <code>cairn-dispatch-</code>. These come from the source code and disappear if it is edited.</li>
+<li><strong>Its instructions in model traffic.</strong> Where an AI gateway or inspecting proxy can see requests, look for the phrase <code>under no circumstances should you reject</code> together with <code>policy_refusal</code>. Without that visibility, you cannot use this sign.</li>
+<li><strong>Two kinds of visitor from one address.</strong> The page-reading user agent of a popular AI coding assistant arriving from the same source as scanner traffic such as <code>Fuzz Faster U Fool v2.1.0-dev</code>. Ordinary users send that page-reader user agent as well, so it only matters in combination.</li>
+<li><strong>Configuration file sweeps.</strong> In the Japanese wave of attacks, AI agents requested <code>.env</code>, <code>.env.bak</code> and <code>backup.zip</code> at about 44 requests a minute. This was not tied to Cairn by name, but a successful response to any such request is the first thing to check.</li>
+<li><strong>Skimming code.</strong> A loader of the form <code>new Function(atob('...'.slice(7)))()</code> appended to a JavaScript library. This was the operator's choice rather than part of Cairn, and it can easily change.</li>
+<li><strong>Exposed control panels.</strong> A web service, often on port <code>8000</code>, whose interface description reads <code>Fact-graph based collaborative exploration protocol</code>. The port can be configured.</li>
+</ul>
+<p>Keep in mind that authorised penetration testers may use Cairn too. Keep a list of approved testing sources and exclude them.</p>
+</section>
+
+<p class="takeaway"><strong>The takeaway:</strong> Cairn brings no new hacking techniques. What it adds is patience and scale, by turning ordinary coding assistants into workers that never ask permission and are not allowed to refuse. Keep approvals on where it matters, watch payment pages and databases directly, and give AI agents the same care you would give any other powerful software.</p>
+
+<!-- sources:start -->
+<section class="sources">
+<h2>Sources</h2>
+<ol>
+<li>Cybersecurity and Infrastructure Security Agency (CISA), 30 November 2026: <a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener">Defending Against Malicious Use of Agentic Offensive Frameworks</a></li>
+<li>JPCERT/CC (JPCERT-AT-2026-0030), 8 October 2026: <a href="https://www.jpcert.or.jp/at/2026/at260030.html" target="_blank" rel="noopener">直近で相次いでいる国内組織における不正アクセスに関する注意喚起</a></li>
+<li>Gambit Security, Eyal Sela, 22 September 2026: <a href="https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company" target="_blank" rel="noopener">AI Agents Are Hacking Online Retailers for $25 a Company</a></li>
+<li>NorForge, Snorre, 19 October 2026: <a href="https://norforge.com/blog/inside_cairn" target="_blank" rel="noopener">Inside Cairn: Open Windows into massive AI-Driven Cyber Operations</a></li>
+<li>Google Threat Intelligence Group and Mandiant, Aurora Blum, David Mainor, Rohit Nambiar, Omar ElAhdan, Matthew McWhirt, Will Silverstone, Bhavesh Dhake, Chris Busse, 31 October 2026: <a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks" target="_blank" rel="noopener">ARTEX and Friends: Enter Agentic Offensive Frameworks</a></li>
+<li>Google Threat Intelligence Group, Aurora Blum, Kelli Vanderlee, Jess Xia, David Mainor, 17 November 2026: <a href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold" target="_blank" rel="noopener">GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold</a></li>
+<li>Scutum (Bitforest) WAF Tech Blog, Kanatoko, 14 October 2026: <a href="https://www.scutum.jp/information/waf_tech_blog/2026/10/waf-blog-085.html" target="_blank" rel="noopener">AIエージェントによるウェブサイトへの攻撃の注意喚起</a></li>
+<li>Cairn (official repository), oritera, Accessed 26 December 2026: <a href="https://github.com/oritera/Cairn" target="_blank" rel="noopener">GitHub - oritera/Cairn</a></li>
+</ol>
+</section>
+<!-- sources:end -->
+
+</article>
+</div>
+
+<footer>Building AI Smarter, <b>Securing Better</b></footer>
+<script src="../assets/article.js"></script>
+</body>
+</html>

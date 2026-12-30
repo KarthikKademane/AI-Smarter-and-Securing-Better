@@ -136,10 +136,10 @@ footer b { color: var(--orange); font-weight: 600; }
 @media print { .progress, .toc, .scroll-cue { display: none; } .cover-page { min-height: auto; } }
 
 /* sources list at the end of each article */
-.sources { margin-top: 3em; padding-top: 1.4em; border-top: 1px solid var(--line); font: 15.5px/1.6 var(--sans); color: #4a4256; }
-.sources h2 { font-size: 22px; margin: 0 0 0.8em; }
-.sources ol { padding-left: 1.4em; margin: 0; }
-.sources li { margin-bottom: 0.7em; padding-left: 0.3em; }
-.sources li::marker { color: var(--mute); font-weight: 600; }
-.sources a { color: #2f5fb3; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.sources { margin-top: 2.4em; padding-top: 1em; border-top: 1px solid var(--line); font: 13px/1.45 var(--sans); color: var(--mute); }
+.sources h2 { font: 700 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 0.6em; }
+.sources ol { padding-left: 1.6em; margin: 0; }
+.sources li { margin-bottom: 0.2em; }
+.sources li::marker { color: var(--mute); font-size: 12px; }
+.sources a { color: #2f5fb3; font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
 .sources a:hover { text-decoration: underline; }
